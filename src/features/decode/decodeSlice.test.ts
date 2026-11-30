@@ -1,12 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createAppStore } from '../../app/store';
 import { Algorithm } from '../../constants/algorithms';
 import { SecretKind } from '../../constants/secrets';
 import { DEFAULT_SLOT_STRIDE } from '../../constants/slotStride';
 import { Status } from '../../constants/status';
-import type { ImageInfo } from '../../stego/imageStore';
+import { rememberImage, type ImageInfo } from '../../stego/imageStore';
+import { encodeSecret } from '../encode/encodeThunks';
 import {
   changeSlotStride,
+  decodeEncodedResult,
   decodeReducer,
   initialDecodeState,
   slotStrideChanged,
@@ -79,5 +81,19 @@ describe('changeSlotStride', () => {
     const before = store.getState();
     store.dispatch(changeSlotStride(Algorithm.LSB, DEFAULT_SLOT_STRIDE));
     expect(store.getState()).toBe(before);
+  });
+});
+
+describe('decodeEncodedResult', () => {
+  it('decodes the encoded image with the slot stride it was encoded with', async () => {
+    const store = createAppStore();
+    const png = new Blob();
+    const { id, previewUrl } = rememberImage(png, { file: png });
+    const encoded = { ...image, id, previewUrl, slotStride: 19320 };
+    store.dispatch(encodeSecret.fulfilled(encoded, 'request', Algorithm.LSB));
+    store.dispatch(decodeEncodedResult(Algorithm.LSB));
+    expect(store.getState().decode.slotStride).toBe(19320);
+    // Node can't read images, so the decode ends there, with nothing found.
+    await vi.waitFor(() => expect(store.getState().decode.status).toBe(Status.IDLE));
   });
 });

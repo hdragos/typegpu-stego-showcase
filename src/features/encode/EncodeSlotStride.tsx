@@ -3,7 +3,7 @@ import { Button } from '../../components/Button';
 import { ButtonVariant } from '../../components/constants';
 import { Panel } from '../../components/Panel';
 import { SlotStrideField } from '../slotStride/SlotStrideField';
-import { selectLargestSlotStride, selectSlotStride } from './encodeSelectors';
+import { selectLargestSlotStride, selectSlotStride, selectSlotStrideFits } from './encodeSelectors';
 import { chooseSlotStride } from './encodeSlice';
 
 /**
@@ -16,6 +16,7 @@ export function EncodeSlotStride() {
   const automatic = useAppSelector((state) => state.encode.slotStride === null);
   const slotStride = useAppSelector(selectSlotStride);
   const largest = useAppSelector(selectLargestSlotStride);
+  const fits = useAppSelector(selectSlotStrideFits);
 
   return (
     <Panel
@@ -34,7 +35,7 @@ export function EncodeSlotStride() {
       <SlotStrideField
         value={slotStride}
         disabled={!hasCarrier}
-        invalid={hasCarrier && (largest === null || slotStride > largest)}
+        invalid={hasCarrier && !fits}
         hint={describeSlotStride(hasCarrier, automatic, largest)}
         onChange={(next) => dispatch(chooseSlotStride(next))}
       />
