@@ -2,7 +2,6 @@ import { Link, useMatch, useNavigate } from 'react-router';
 import { DropdownMenu, type DropdownItem } from '../components/DropdownMenu';
 import { Toolbar } from '../components/Toolbar';
 import { ALGORITHM_INFO, ALGORITHMS } from '../constants/algorithms';
-import { LIBRARY_URL } from '../constants/links';
 import { OPERATION_LABEL, OPERATIONS, type Operation } from '../constants/operations';
 import { ALGORITHM_PARAM, HOME_PATH, OPERATION_ROUTE, pathFor } from '../constants/routes';
 import styles from './AppToolbar.module.css';
@@ -14,14 +13,8 @@ export function AppToolbar() {
       label="Operations"
       brand={
         <Link to={HOME_PATH} className={styles.brand}>
-          Hidden in plain sight
-          <span className={styles.subtitle}>typegpu-stego showcase</span>
+          Stegodon
         </Link>
-      }
-      end={
-        <a className={styles.link} href={LIBRARY_URL}>
-          typegpu-stego on GitHub
-        </a>
       }
     >
       {OPERATIONS.map((operation) => (

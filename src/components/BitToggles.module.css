@@ -20,11 +20,11 @@
   height: 28px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-smaller);
   background: var(--background);
   color: var(--muted);
   font: inherit;
-  font-family: ui-monospace, monospace;
+  font-family: var(--mono-font);
   cursor: pointer;
 }
 
