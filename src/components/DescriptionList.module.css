@@ -10,9 +10,10 @@
   gap: 12px;
 }
 
+/* A row's class can colour its term through --term-colour. */
 .term {
   flex: none;
-  color: var(--muted);
+  color: var(--term-colour, var(--muted));
   font-family: var(--heading-font);
 }
 

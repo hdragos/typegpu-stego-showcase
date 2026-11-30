@@ -8,6 +8,7 @@ import {
   type Channel,
 } from '../../constants/channelMasks';
 import { parseMask } from '../../stego/channelMasks';
+import channelColours from './channelColours.module.css';
 
 interface ChannelMaskFieldProps {
   readonly channel: Channel;
@@ -18,27 +19,30 @@ interface ChannelMaskFieldProps {
 
 /**
  * One channel's mask: a box for the number, with a switch for each of its bits under it.
- * Typing a number sets the switches, and flipping a switch changes the number.
+ * Typing a number sets the switches, and flipping a switch changes the number. The name and
+ * the bits that are on take the channel's colour.
  */
 export function ChannelMaskField({ channel, text, onChange }: ChannelMaskFieldProps) {
   const mask = parseMask(text);
   const label = CHANNEL_LABEL[channel];
   return (
-    <NumberField
-      label={label}
-      hint={`${MIN_MASK} to ${MAX_MASK}`}
-      invalid={mask === null}
-      min={MIN_MASK}
-      max={MAX_MASK}
-      value={text}
-      onChange={(event) => onChange(event.target.value)}
-    >
-      <BitToggles
-        label={`${label} bits`}
-        bitCount={BITS_PER_MASK}
-        value={mask ?? MIN_MASK}
-        onChange={(next) => onChange(String(next))}
-      />
-    </NumberField>
+    <div className={channelColours[channel]}>
+      <NumberField
+        label={label}
+        hint={`${MIN_MASK} to ${MAX_MASK}`}
+        invalid={mask === null}
+        min={MIN_MASK}
+        max={MAX_MASK}
+        value={text}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        <BitToggles
+          label={`${label} bits`}
+          bitCount={BITS_PER_MASK}
+          value={mask ?? MIN_MASK}
+          onChange={(next) => onChange(String(next))}
+        />
+      </NumberField>
+    </div>
   );
 }

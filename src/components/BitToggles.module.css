@@ -32,8 +32,9 @@
   background: var(--hover);
 }
 
+/* A bit that's on. A parent can pick its colours through --toggle-on and --toggle-on-text. */
 .toggle[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-text);
+  border-color: var(--toggle-on, var(--accent));
+  background: var(--toggle-on, var(--accent));
+  color: var(--toggle-on-text, var(--accent-text));
 }

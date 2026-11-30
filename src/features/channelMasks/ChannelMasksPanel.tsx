@@ -4,9 +4,13 @@ import { Panel } from '../../components/Panel';
 import type { Algorithm } from '../../constants/algorithms';
 import { CHANNEL_LABEL, CHANNELS } from '../../constants/channelMasks';
 import { bitsPerPixel, formatMask } from '../../stego/channelMasks';
+import channelColours from './channelColours.module.css';
 import { ChannelMasksPicker } from './ChannelMasksPicker';
 
-/** The channel masks both pages use, with a button to change them. */
+/**
+ * The channel masks both pages use, each named in its channel's colour, with a button to
+ * change them.
+ */
 export function ChannelMasksPanel({ algorithm }: { readonly algorithm: Algorithm }) {
   const channelMasks = useAppSelector((state) => state.channelMasks);
   return (
@@ -15,6 +19,7 @@ export function ChannelMasksPanel({ algorithm }: { readonly algorithm: Algorithm
         items={[
           ...CHANNELS.map((channel) => ({
             term: CHANNEL_LABEL[channel],
+            className: channelColours[channel],
             details: (
               <>
                 {channelMasks[channel]} (<code>{formatMask(channelMasks[channel])}</code>)

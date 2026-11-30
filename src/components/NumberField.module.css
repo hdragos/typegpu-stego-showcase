@@ -4,7 +4,9 @@
   align-content: start;
 }
 
+/* A parent can colour the label through --label-colour. */
 .label {
+  color: var(--label-colour, inherit);
   font-family: var(--heading-font);
   font-size: 0.95rem;
 }
