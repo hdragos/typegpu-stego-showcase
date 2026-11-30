@@ -9,7 +9,7 @@ import { encodedFileName } from '../../stego/format';
 import { forgetImage, recallPixels, rememberImage } from '../../stego/imageStore';
 import { readCarrier, toPng } from '../../stego/images';
 import { describeProblem } from '../../stego/problems';
-import { drawSample } from '../../stego/sample';
+import { loadSample } from '../../stego/sample';
 import { recallSecretFile } from '../../stego/secretFiles';
 import type { Secret } from '../../stego/secrets';
 import { selectSlotStride } from './encodeSelectors';
@@ -23,7 +23,7 @@ interface ThunkConfig {
 
 interface LoadCarrierArgs {
   readonly algorithm: Algorithm;
-  /** The image to encode into. Null draws the sample instead. */
+  /** The image to encode into. Null uses the sample instead. */
   readonly file: File | null;
 }
 
@@ -32,7 +32,7 @@ export const loadCarrier = createAsyncThunk<CarrierInfo, LoadCarrierArgs, ThunkC
   ThunkType.LOAD_CARRIER,
   async ({ algorithm, file }, { getState, rejectWithValue }) => {
     try {
-      const image = file ?? (await drawSample());
+      const image = file ?? (await loadSample());
       const { pixels, filledTransparency } = await readCarrier(image);
       const codec = await getCodec(algorithm, getState().channelMasks);
       const capacity = codec.capacity(pixels);

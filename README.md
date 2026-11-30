@@ -52,7 +52,8 @@ pnpm dev
 - `src/components/`: generic UI, such as buttons, dropdown menus, panes and the image
   viewer. It knows nothing about steganography.
 - `src/stego/`: the app's logic that isn't UI: the codec, reading and saving images,
-  and the sample image.
+  and loading the sample image.
+- `src/assets/`: the logo, the sample image, and the Bedstead font.
 - `src/constants/`: the app's constants, one file per kind.
 - `src/styles/global.css`: the colours, sizes and fonts every component shares. The
   look is Teletext's, dark only for now. Headings and labels use
