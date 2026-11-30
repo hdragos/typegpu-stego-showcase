@@ -37,12 +37,13 @@
   padding: 6px 14px;
   border-radius: var(--radius-smaller);
   color: var(--muted);
+  font-family: var(--heading-font);
   text-align: center;
 }
 
 .radio:checked + .text {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--text);
+  color: var(--background);
   box-shadow: var(--raised-shadow);
 }
 

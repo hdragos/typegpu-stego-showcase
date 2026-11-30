@@ -1,6 +1,6 @@
 .clock {
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--yellow);
+  font-family: var(--heading-font);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

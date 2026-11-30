@@ -4,6 +4,7 @@
 
 .trigger {
   font: inherit;
+  font-family: var(--heading-font);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -15,14 +16,13 @@
   cursor: pointer;
 }
 
-.trigger:hover {
+.trigger:not(.active):hover {
   background: var(--hover);
 }
 
 .active {
-  background: var(--hover);
-  color: var(--accent);
-  font-weight: 600;
+  background: var(--text);
+  color: var(--background);
 }
 
 .chevron {
@@ -42,7 +42,7 @@
   margin: 0;
   padding: 4px;
   list-style: none;
-  border: 1px solid var(--border);
+  border: 2px solid var(--text);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -68,7 +68,7 @@
 }
 
 .itemLabel {
-  font-weight: 600;
+  font-family: var(--heading-font);
 }
 
 .itemDescription {

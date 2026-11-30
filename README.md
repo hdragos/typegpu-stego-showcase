@@ -54,6 +54,10 @@ pnpm dev
 - `src/stego/`: the app's logic that isn't UI: the codec, reading and saving images,
   and the sample image.
 - `src/constants/`: the app's constants, one file per kind.
+- `src/styles/global.css`: the colours, sizes and fonts every component shares. The
+  look is Teletext's, dark only for now. Headings and labels use
+  [Bedstead](https://bjh21.me.uk/bedstead/), which is in the public domain and lives in
+  `src/assets/fonts/`. Everything else uses IBM Plex Mono.
 
 Pages live after a `#`, as in `/#/encode/lsb`, so any static host can serve them all
 from the one `index.html`.

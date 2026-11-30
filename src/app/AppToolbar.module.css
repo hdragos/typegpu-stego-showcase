@@ -1,5 +1,6 @@
 .brand {
-  color: var(--text);
-  font-weight: 700;
+  color: var(--yellow);
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
   text-decoration: none;
 }

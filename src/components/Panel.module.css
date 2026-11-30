@@ -1,7 +1,6 @@
 .panel {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  display: grid;
+  gap: 12px;
 }
 
 .header {
@@ -10,13 +9,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
 }
 
+/* A coloured band, as a Teletext page labels its sections. A layout can pick the colour
+   for the panels it holds, through --panel-color. */
 .title {
   margin: 0;
-  font-size: 1rem;
+  padding: 2px 10px 0;
+  background: var(--panel-color, var(--cyan));
+  color: var(--background);
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+  font-weight: normal;
 }
 
 .actions {
@@ -28,5 +32,4 @@
 .body {
   display: grid;
   gap: 12px;
-  padding: 16px;
 }

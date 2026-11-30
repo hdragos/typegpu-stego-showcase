@@ -1,20 +1,41 @@
 .layout {
   display: grid;
-  gap: 16px;
+  gap: 32px;
 }
 
 .panes {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
   align-items: start;
-  gap: 16px;
+  gap: 32px;
 }
 
 /* A pane can hold several panels, one under the other. */
 .pane {
   display: grid;
-  gap: 16px;
+  gap: 28px;
   min-width: 0;
+}
+
+/* Each panel's title gets its own colour, from where it sits. */
+.pane:first-child {
+  --panel-color: var(--cyan);
+}
+
+.pane + .pane > :nth-child(1) {
+  --panel-color: var(--green);
+}
+
+.pane + .pane > :nth-child(2) {
+  --panel-color: var(--yellow);
+}
+
+.pane + .pane > :nth-child(3) {
+  --panel-color: var(--magenta);
+}
+
+.layout > :not(.panes) {
+  --panel-color: var(--text);
 }
 
 @media (max-width: 860px) {
