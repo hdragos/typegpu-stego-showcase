@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import styles from './SegmentedControl.module.css';
+import hidden from './visuallyHidden.module.css';
 
 export interface Segment<Value extends string> {
   readonly value: Value;
@@ -27,7 +28,8 @@ export function SegmentedControl<Value extends string>({
   const name = useId();
   return (
     <fieldset className={styles.control}>
-      <legend className={styles.legend}>{label}</legend>
+      {/* The options speak for themselves, so only screen readers need the legend. */}
+      <legend className={hidden.visuallyHidden}>{label}</legend>
       {segments.map((segment) => (
         <label key={segment.value} className={styles.segment}>
           <input

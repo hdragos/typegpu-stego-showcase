@@ -1,9 +1,12 @@
 import { useId, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { classNames } from './classNames';
 import styles from './TextArea.module.css';
+import hidden from './visuallyHidden.module.css';
 
 interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   readonly label: string;
+  /** Gives the label to screen readers only, where the text around already says it. */
+  readonly hideLabel?: boolean;
   /** A line under the box, such as a character count. */
   readonly hint?: ReactNode;
   /** Marks the value as unacceptable, such as too long. */
@@ -11,12 +14,19 @@ interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 }
 
 /** A labelled box for text that can run over several lines. */
-export function TextArea({ label, hint, invalid = false, className, ...rest }: TextAreaProps) {
+export function TextArea({
+  label,
+  hideLabel = false,
+  hint,
+  invalid = false,
+  className,
+  ...rest
+}: TextAreaProps) {
   const boxId = useId();
   const hintId = useId();
   return (
     <div className={styles.field}>
-      <label htmlFor={boxId} className={styles.label}>
+      <label htmlFor={boxId} className={hideLabel ? hidden.visuallyHidden : styles.label}>
         {label}
       </label>
       <textarea

@@ -1,9 +1,12 @@
 import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
 import { classNames } from './classNames';
 import styles from './NumberField.module.css';
+import hidden from './visuallyHidden.module.css';
 
 interface NumberFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   readonly label: string;
+  /** Gives the label to screen readers only, where the text around already says it. */
+  readonly hideLabel?: boolean;
   /** A line under the field, such as the numbers it takes. */
   readonly hint?: ReactNode;
   /** Marks the value as unacceptable, such as out of range. */
@@ -15,6 +18,7 @@ interface NumberFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 /** A labelled box for a number, with any other controls for the same value under it. */
 export function NumberField({
   label,
+  hideLabel = false,
   hint,
   invalid = false,
   className,
@@ -25,7 +29,7 @@ export function NumberField({
   const hintId = useId();
   return (
     <div className={styles.field}>
-      <label htmlFor={boxId} className={styles.label}>
+      <label htmlFor={boxId} className={hideLabel ? hidden.visuallyHidden : styles.label}>
         {label}
       </label>
       <input

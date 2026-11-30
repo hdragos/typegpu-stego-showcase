@@ -1,0 +1,10 @@
+/* Read out to screen readers, but not shown, such as a label that the text around it
+   already makes plain. */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

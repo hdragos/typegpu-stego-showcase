@@ -19,5 +19,5 @@
   --label-colour: var(--blue);
   --term-colour: var(--blue);
   --toggle-on: var(--blue);
-  --toggle-on-text: var(--background);
+  --toggle-on-text: var(--text);
 }

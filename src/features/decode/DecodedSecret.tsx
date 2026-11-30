@@ -32,6 +32,7 @@ export function DecodedSecret() {
       ) : (
         <TextArea
           label="The hidden message"
+          hideLabel
           placeholder="The hidden message appears here. A hidden file appears as a download."
           rows={10}
           readOnly
