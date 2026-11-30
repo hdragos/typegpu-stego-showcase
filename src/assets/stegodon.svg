@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- A Stegodon's head, from the side, on a 16 × 16 pixel grid, in the colours of
+       src/styles/global.css: the background, yellow, and off-white for the tusk. -->
+  <rect width="16" height="16" fill="#101318"/>
+  <path fill="#f2d45c" d="M6 1h5v1h-5z M4 2h9v1h-9z M3 3h11v1h-11z M2 4h7v1h-7z M10 4h5v1h-5z
+    M2 5h1v1h-1z M4 5h4v1h-4z M9 5h7v1h-7z M2 6h6v1h-6z M9 6h7v1h-7z M1 7h7v1h-7z
+    M9 7h7v1h-7z M1 8h8v1h-8z M10 8h6v1h-6z M1 9h9v1h-9z M11 9h4v1h-4z M1 10h3v1h-3z
+    M5 10h5v1h-5z M12 10h2v1h-2z M1 11h3v1h-3z M6 11h3v1h-3z M1 13h2v1h-2z M1 14h3v1h-3z
+    M2 15h3v1h-3z"/>
+  <path fill="#ebe7dd" d="M0 12h8v1h-8z"/>
+</svg>
