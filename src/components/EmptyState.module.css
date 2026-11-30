@@ -4,7 +4,7 @@
   gap: 8px;
   padding: 64px 16px;
   border: 2px dashed var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   text-align: center;
 }
 

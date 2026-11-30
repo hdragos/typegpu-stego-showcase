@@ -1,4 +1,4 @@
-# Hidden in plain sight
+# Stegodon
 
 Hide a secret message in an image, and reveal it again, in your browser. A showcase
 for [typegpu-stego](https://github.com/hdragos/typegpu-stego), which hides data in the

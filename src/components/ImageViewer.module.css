@@ -56,7 +56,7 @@
   min-height: 160px;
   max-height: min(62vh, 600px);
   overflow: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   background: var(--sunken);
 }
 

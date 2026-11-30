@@ -1,4 +1,4 @@
-/* The colours and sizes every component shares, for light and dark mode. */
+/* The colours, sizes and fonts every component shares, for light and dark mode. */
 
 :root {
   color-scheme: light dark;
@@ -14,13 +14,14 @@
   --problem: #b42318;
   --toolbar: rgba(244, 243, 240, 0.88);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --raised-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  --backdrop: rgba(0, 0, 0, 0.5);
   --radius: 10px;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  --radius-small: 8px;
+  --radius-smaller: 6px;
+  --body-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono-font: ui-monospace, monospace;
+  font-family: var(--body-font);
   line-height: 1.5;
   background: var(--background);
   color: var(--text);
