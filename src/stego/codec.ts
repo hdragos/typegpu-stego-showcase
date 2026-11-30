@@ -31,10 +31,10 @@ interface KeptCodec {
 const codecs = new Map<Algorithm, KeptCodec>();
 
 /**
- * The page's codec for `algorithm`, with these channel masks and slot stride. A codec's
- * first GPU calls compile its kernels, so the latest one is kept, and reused while the masks
- * and the slot stride stay the same. Capacity doesn't depend on a codec's GPU, so it's worked
- * out at the default slot stride: the most the image can hold.
+ * The page's codec for `algorithm`, with these channel masks and slot stride. The latest one
+ * is kept, and reused while the masks and the slot stride stay the same. Capacity doesn't
+ * depend on a codec's GPU, so it's worked out at the default slot stride: the most the image
+ * can hold.
  */
 export function getCodec(
   algorithm: Algorithm,
