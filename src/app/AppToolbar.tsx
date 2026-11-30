@@ -1,4 +1,5 @@
 import { Link, useMatch, useNavigate } from 'react-router';
+import logoUrl from '../assets/stegodon.svg';
 import { Clock } from '../components/Clock';
 import { DropdownMenu, type DropdownItem } from '../components/DropdownMenu';
 import { Toolbar } from '../components/Toolbar';
@@ -8,8 +9,8 @@ import { ALGORITHM_PARAM, HOME_PATH, OPERATION_ROUTE, pathFor } from '../constan
 import styles from './AppToolbar.module.css';
 
 /**
- * The toolbar on every page: the app's name, a menu per operation to pick an algorithm, and
- * a clock.
+ * The toolbar on every page: the app's logo and name, a menu per operation to pick an
+ * algorithm, and a clock.
  */
 export function AppToolbar() {
   return (
@@ -17,6 +18,7 @@ export function AppToolbar() {
       label="Operations"
       brand={
         <Link to={HOME_PATH} className={styles.brand}>
+          <img className={styles.logo} src={logoUrl} alt="" />
           Stegodon
         </Link>
       }

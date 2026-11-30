@@ -1,6 +1,16 @@
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--yellow);
   font-family: var(--heading-font);
   font-size: 1.4rem;
   text-decoration: none;
+}
+
+/* Twice the logo's 16 pixels, so each of its squares stays sharp. */
+.logo {
+  display: block;
+  width: 32px;
+  height: 32px;
 }
