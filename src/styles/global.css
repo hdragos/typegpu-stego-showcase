@@ -13,11 +13,11 @@
 :root {
   color-scheme: dark;
 
-  /* Teletext's colours, softened. Blue is lightened the most, so it's readable on black. */
+  /* Teletext's colours, softened. Blue is the darkest, so text on it is light. */
   --red: #ef5b5b;
   --green: #5fd38d;
   --yellow: #f2d45c;
-  --blue: #8aa2ff;
+  --blue: #3554d1;
   --magenta: #d96bd6;
   --cyan: #5cd0de;
 

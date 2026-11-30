@@ -3,9 +3,12 @@ import { classNames } from './classNames';
 import { ButtonVariant } from './constants';
 import { FileButton } from './FileButton';
 import styles from './FileField.module.css';
+import hidden from './visuallyHidden.module.css';
 
 interface FileFieldProps {
   readonly label: string;
+  /** Gives the label to screen readers only, where the text around already says it. */
+  readonly hideLabel?: boolean;
   /** The chosen file's name, or null before one is chosen. */
   readonly fileName: string | null;
   /** A line under the field, such as how much of the room the file takes. */
@@ -19,6 +22,7 @@ interface FileFieldProps {
 /** A labelled button to choose any file, with the name of the one chosen. */
 export function FileField({
   label,
+  hideLabel = false,
   fileName,
   hint,
   invalid = false,
@@ -28,7 +32,7 @@ export function FileField({
   const labelId = useId();
   return (
     <div className={styles.field} role="group" aria-labelledby={labelId}>
-      <span id={labelId} className={styles.label}>
+      <span id={labelId} className={hideLabel ? hidden.visuallyHidden : styles.label}>
         {label}
       </span>
       <div className={styles.choice}>

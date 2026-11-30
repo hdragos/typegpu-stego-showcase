@@ -15,7 +15,7 @@
     var(--green) 16px 24px,
     var(--blue) 24px
   );
-  color: var(--background);
+  color: var(--text);
   font-family: var(--heading-font);
   font-size: 2.2rem;
   font-weight: normal;

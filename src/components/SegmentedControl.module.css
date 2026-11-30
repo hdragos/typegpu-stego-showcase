@@ -8,16 +8,6 @@
   background: var(--sunken);
 }
 
-/* Read out to screen readers, but not shown: the options speak for themselves. */
-.legend {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .segment {
   position: relative;
   flex: 1;

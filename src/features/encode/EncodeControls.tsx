@@ -46,6 +46,7 @@ export function EncodeControls({ algorithm }: { readonly algorithm: Algorithm })
       {hidingText ? (
         <TextArea
           label="The message to hide"
+          hideLabel
           placeholder={carrier === null ? 'Choose an image first' : 'Write a secret message'}
           rows={10}
           value={message}
@@ -57,6 +58,7 @@ export function EncodeControls({ algorithm }: { readonly algorithm: Algorithm })
       ) : (
         <FileField
           label="The file to hide"
+          hideLabel
           fileName={file?.name ?? null}
           disabled={carrier === null}
           invalid={tooBig}

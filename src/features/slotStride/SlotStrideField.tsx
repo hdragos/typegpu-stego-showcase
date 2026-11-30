@@ -33,6 +33,7 @@ export function SlotStrideField({
   return (
     <NumberField
       label="Slot stride"
+      hideLabel
       hint={valid ? hint : Problem.SLOT_STRIDE_NOT_WHOLE}
       invalid={invalid || !valid}
       disabled={disabled}
