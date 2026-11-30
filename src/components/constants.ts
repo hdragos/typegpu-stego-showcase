@@ -54,3 +54,20 @@ export const OPACITY_STEP = 0.01;
 
 /** How much of the newer image an onion skin shows when it's switched on: half. */
 export const ONION_SKIN_START = 0.5;
+
+/** How the clock shows the date, as in "Mon 30 Nov", in the user's language. */
+export const CLOCK_DATE_FORMAT: Intl.DateTimeFormatOptions = {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+};
+
+/** How the clock shows the time, as in "18:42:07": 24-hour, to the second. */
+export const CLOCK_TIME_FORMAT: Intl.DateTimeFormatOptions = {
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+};
+
+export const MILLISECONDS_PER_SECOND = 1000;

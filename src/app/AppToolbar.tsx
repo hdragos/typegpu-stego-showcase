@@ -1,4 +1,5 @@
 import { Link, useMatch, useNavigate } from 'react-router';
+import { Clock } from '../components/Clock';
 import { DropdownMenu, type DropdownItem } from '../components/DropdownMenu';
 import { Toolbar } from '../components/Toolbar';
 import { ALGORITHM_INFO, ALGORITHMS } from '../constants/algorithms';
@@ -6,7 +7,10 @@ import { OPERATION_LABEL, OPERATIONS, type Operation } from '../constants/operat
 import { ALGORITHM_PARAM, HOME_PATH, OPERATION_ROUTE, pathFor } from '../constants/routes';
 import styles from './AppToolbar.module.css';
 
-/** The toolbar on every page: the app's name, and a menu per operation to pick an algorithm. */
+/**
+ * The toolbar on every page: the app's name, a menu per operation to pick an algorithm, and
+ * a clock.
+ */
 export function AppToolbar() {
   return (
     <Toolbar
@@ -16,6 +20,7 @@ export function AppToolbar() {
           Stegodon
         </Link>
       }
+      end={<Clock />}
     >
       {OPERATIONS.map((operation) => (
         <OperationMenu key={operation} operation={operation} />
