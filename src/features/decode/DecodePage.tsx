@@ -7,11 +7,12 @@ import { HOME_PATH } from '../../constants/routes';
 import { ChannelMasksPanel } from '../channelMasks/ChannelMasksPanel';
 import { useAlgorithmParam } from '../useAlgorithmParam';
 import { DecodedSecret } from './DecodedSecret';
+import { DecodeSlotStride } from './DecodeSlotStride';
 import { EncodedImagePane } from './EncodedImagePane';
 
 /**
  * The decode page: the image on the left, and on the right, the secret found in it and
- * the channel masks it was decoded with.
+ * the slot stride and channel masks it was decoded with.
  */
 export function DecodePage() {
   const algorithm = useAlgorithmParam();
@@ -34,6 +35,7 @@ function DecodeWorkspace({ algorithm }: { readonly algorithm: Algorithm }) {
         side={
           <>
             <DecodedSecret />
+            <DecodeSlotStride algorithm={algorithm} />
             <ChannelMasksPanel algorithm={algorithm} />
           </>
         }

@@ -6,13 +6,14 @@ import { Problem } from '../../constants/messages';
 import { SecretKind } from '../../constants/secrets';
 import { getCodec, hideSecret } from '../../stego/codec';
 import { encodedFileName } from '../../stego/format';
-import { forgetImage, recallPixels, rememberImage, type ImageInfo } from '../../stego/imageStore';
+import { forgetImage, recallPixels, rememberImage } from '../../stego/imageStore';
 import { readCarrier, toPng } from '../../stego/images';
 import { describeProblem } from '../../stego/problems';
 import { drawSample } from '../../stego/sample';
 import { recallSecretFile } from '../../stego/secretFiles';
 import type { Secret } from '../../stego/secrets';
-import type { CarrierInfo, EncodeState } from './encodeSlice';
+import { selectSlotStride } from './encodeSelectors';
+import type { CarrierInfo, EncodedResultInfo, EncodeState } from './encodeSlice';
 
 interface ThunkConfig {
   readonly state: RootState;
@@ -80,8 +81,11 @@ export const measureCarrier = createAsyncThunk<MeasuredCarrier, MeasureCarrierAr
   },
 );
 
-/** Hide the secret, the message or the file, in the carrier, and keep the result as a PNG. */
-export const encodeSecret = createAsyncThunk<ImageInfo, Algorithm, ThunkConfig>(
+/**
+ * Hide the secret, the message or the file, in the carrier, and keep the result as a PNG,
+ * with the slot stride it was encoded with.
+ */
+export const encodeSecret = createAsyncThunk<EncodedResultInfo, Algorithm, ThunkConfig>(
   ThunkType.ENCODE_SECRET,
   async (algorithm, { getState, rejectWithValue }) => {
     try {
@@ -93,7 +97,8 @@ export const encodeSecret = createAsyncThunk<ImageInfo, Algorithm, ThunkConfig>(
       if (secret === null) {
         return rejectWithValue(Problem.NO_FILE);
       }
-      const codec = await getCodec(algorithm, getState().channelMasks);
+      const slotStride = selectSlotStride(getState());
+      const codec = await getCodec(algorithm, getState().channelMasks, slotStride);
       const encoded = await hideSecret(codec, recallPixels(carrier.id), secret);
       const png = await toPng(encoded);
       forgetImage(getState().encode.result?.id);
@@ -104,6 +109,7 @@ export const encodeSecret = createAsyncThunk<ImageInfo, Algorithm, ThunkConfig>(
         name: encodedFileName(carrier.name),
         width: encoded.width,
         height: encoded.height,
+        slotStride,
       };
     } catch (caught) {
       return rejectWithValue(describeProblem(caught));

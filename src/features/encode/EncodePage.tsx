@@ -10,10 +10,11 @@ import { useAlgorithmParam } from '../useAlgorithmParam';
 import { CarrierPane } from './CarrierPane';
 import { EncodeControls } from './EncodeControls';
 import { EncodedResult } from './EncodedResult';
+import { EncodeSlotStride } from './EncodeSlotStride';
 
 /**
- * The encode page: the image on the left, the secret and the channel masks on the right,
- * and the result below.
+ * The encode page: the image on the left, the secret, the slot stride and the channel masks
+ * on the right, and the result below.
  */
 export function EncodePage() {
   const algorithm = useAlgorithmParam();
@@ -37,6 +38,7 @@ function EncodeWorkspace({ algorithm }: { readonly algorithm: Algorithm }) {
         side={
           <>
             <EncodeControls algorithm={algorithm} />
+            <EncodeSlotStride />
             <ChannelMasksPanel algorithm={algorithm} />
           </>
         }

@@ -10,6 +10,7 @@ import {
   initialEncodeState,
   messageChanged,
   secretKindChanged,
+  slotStrideChosen,
   type CarrierInfo,
 } from './encodeSlice';
 import { encodeSecret, loadCarrier, measureCarrier } from './encodeThunks';
@@ -29,6 +30,7 @@ const result = {
   width: 4,
   height: 4,
   previewUrl: 'blob:result',
+  slotStride: 7,
 };
 const loadArgs = { algorithm: Algorithm.LSB, file: null };
 
@@ -51,6 +53,13 @@ describe('encodeReducer', () => {
     const file = { id: 'file', name: 'notes.pdf', size: 5, url: 'blob:file' };
     const next = encodeReducer({ ...initialEncodeState, carrier, result }, fileChosen(file));
     expect(next).toMatchObject({ file, result: null });
+  });
+
+  it('drops the encoded image when another slot stride is chosen, or the largest again', () => {
+    const chosen = encodeReducer({ ...initialEncodeState, carrier, result }, slotStrideChosen(5));
+    expect(chosen).toMatchObject({ slotStride: 5, result: null });
+    const largest = encodeReducer({ ...chosen, result }, slotStrideChosen(null));
+    expect(largest).toMatchObject({ slotStride: null, result: null });
   });
 
   it('drops the encoded image, and keeps the carrier, when the channel masks change', () => {
