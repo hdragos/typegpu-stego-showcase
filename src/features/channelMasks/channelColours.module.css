@@ -1,5 +1,5 @@
 /* One class per Channel value: the channel's Teletext colour, for its name and for the bits
-   its mask selects. Blue's name uses the lighter blue, which is readable on black. */
+   its mask selects. */
 
 .red {
   --label-colour: var(--red);
@@ -16,8 +16,8 @@
 }
 
 .blue {
-  --label-colour: var(--blue-text);
-  --term-colour: var(--blue-text);
+  --label-colour: var(--blue);
+  --term-colour: var(--blue);
   --toggle-on: var(--blue);
-  --toggle-on-text: var(--text);
+  --toggle-on-text: var(--background);
 }
