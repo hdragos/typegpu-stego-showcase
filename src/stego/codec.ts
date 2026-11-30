@@ -9,6 +9,7 @@ import {
 } from 'typegpu-stego';
 import { Algorithm } from '../constants/algorithms';
 import type { ChannelMasks } from '../constants/channelMasks';
+import { DEFAULT_SLOT_STRIDE } from '../constants/slotStride';
 import { sameMasks, toLibraryMasks } from './channelMasks';
 import { packSecret, unpackSecret, type Secret } from './secrets';
 
@@ -22,6 +23,7 @@ function getDevice(): Promise<GPUDevice | null> {
 
 interface KeptCodec {
   readonly channelMasks: ChannelMasks;
+  readonly slotStride: number;
   readonly codec: Promise<StegoCodec>;
 }
 
@@ -29,26 +31,40 @@ interface KeptCodec {
 const codecs = new Map<Algorithm, KeptCodec>();
 
 /**
- * The page's codec for `algorithm`, with these channel masks. A codec's first GPU calls
- * compile its kernels, so the latest one is kept, and reused while the masks stay the same.
+ * The page's codec for `algorithm`, with these channel masks and slot stride. The latest one
+ * is kept, and reused while the masks and the slot stride stay the same. Capacity doesn't
+ * depend on a codec's GPU, so it's worked out at the default slot stride: the most the image
+ * can hold.
  */
-export function getCodec(algorithm: Algorithm, channelMasks: ChannelMasks): Promise<StegoCodec> {
+export function getCodec(
+  algorithm: Algorithm,
+  channelMasks: ChannelMasks,
+  slotStride: number = DEFAULT_SLOT_STRIDE,
+): Promise<StegoCodec> {
   const kept = codecs.get(algorithm);
-  if (kept !== undefined && sameMasks(kept.channelMasks, channelMasks)) {
+  if (
+    kept !== undefined &&
+    sameMasks(kept.channelMasks, channelMasks) &&
+    kept.slotStride === slotStride
+  ) {
     return kept.codec;
   }
-  const codec = createCodec(algorithm, channelMasks);
-  codecs.set(algorithm, { channelMasks, codec });
+  const codec = createCodec(algorithm, channelMasks, slotStride);
+  codecs.set(algorithm, { channelMasks, slotStride, codec });
   return codec;
 }
 
-async function createCodec(algorithm: Algorithm, channelMasks: ChannelMasks): Promise<StegoCodec> {
+async function createCodec(
+  algorithm: Algorithm,
+  channelMasks: ChannelMasks,
+  slotStride: number,
+): Promise<StegoCodec> {
   // The device is already found, so the codec is built from it, rather than through
   // createLsbCodec, which would look for another one.
   const gpuDevice = await getDevice();
   switch (algorithm) {
     case Algorithm.LSB:
-      return new GpuLsbCodec({ channelMasks: toLibraryMasks(channelMasks) }, gpuDevice);
+      return new GpuLsbCodec({ channelMasks: toLibraryMasks(channelMasks), slotStride }, gpuDevice);
   }
 }
 

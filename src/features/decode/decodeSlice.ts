@@ -1,9 +1,12 @@
-import { createSlice, isAnyOf } from '@reduxjs/toolkit';
+import { createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit';
+import type { AppThunk } from '../../app/store';
+import type { Algorithm } from '../../constants/algorithms';
 import { Problem } from '../../constants/messages';
 import { Operation } from '../../constants/operations';
 import type { SecretKind } from '../../constants/secrets';
+import { DEFAULT_SLOT_STRIDE } from '../../constants/slotStride';
 import { Status } from '../../constants/status';
-import type { ImageInfo } from '../../stego/imageStore';
+import { recallFile, type ImageInfo } from '../../stego/imageStore';
 import type { SecretFileInfo } from '../../stego/secretFiles';
 import { decodeImage, redecodeImage } from './decodeThunks';
 
@@ -20,12 +23,15 @@ export type DecodeOutcome =
 export interface DecodeState {
   /** The image being decoded, once it's been read. */
   readonly image: ImageInfo | null;
+  /** The slot stride to decode with: the one the image was encoded with. */
+  readonly slotStride: number;
   readonly outcome: DecodeOutcome | null;
   readonly status: Status;
 }
 
 export const initialDecodeState: DecodeState = {
   image: null,
+  slotStride: DEFAULT_SLOT_STRIDE,
   outcome: null,
   status: Status.IDLE,
 };
@@ -33,7 +39,11 @@ export const initialDecodeState: DecodeState = {
 const decodeSlice = createSlice({
   name: Operation.DECODE,
   initialState: initialDecodeState,
-  reducers: {},
+  reducers: {
+    slotStrideChanged(state, action: PayloadAction<number>) {
+      state.slotStride = action.payload;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(decodeImage.fulfilled, (state, action) => {
@@ -43,8 +53,9 @@ const decodeSlice = createSlice({
       })
       .addCase(redecodeImage.fulfilled, (state, action) => {
         state.status = Status.IDLE;
-        // Another image may have replaced it while it was decoded.
-        if (state.image?.id === action.meta.arg.image.id) {
+        // Another image, or another slot stride, may have replaced it while it was decoded.
+        const { image, slotStride } = action.meta.arg;
+        if (state.image?.id === image.id && state.slotStride === slotStride) {
           state.outcome = action.payload;
         }
       })
@@ -59,4 +70,30 @@ const decodeSlice = createSlice({
   },
 });
 
+export const { slotStrideChanged } = decodeSlice.actions;
 export const decodeReducer = decodeSlice.reducer;
+
+/** Use another slot stride, and decode the image on screen again with it. */
+export function changeSlotStride(algorithm: Algorithm, slotStride: number): AppThunk {
+  return (dispatch, getState) => {
+    if (getState().decode.slotStride === slotStride) {
+      return;
+    }
+    dispatch(slotStrideChanged(slotStride));
+    const { image } = getState().decode;
+    if (image !== null) {
+      void dispatch(redecodeImage({ algorithm, image, slotStride }));
+    }
+  };
+}
+
+/** Decode the image just encoded on the encode page, with the slot stride it was encoded with. */
+export function decodeEncodedResult(algorithm: Algorithm): AppThunk {
+  return (dispatch, getState) => {
+    const result = getState().encode.result;
+    if (result !== null) {
+      dispatch(slotStrideChanged(result.slotStride));
+      void dispatch(decodeImage({ algorithm, file: recallFile(result.id), name: result.name }));
+    }
+  };
+}

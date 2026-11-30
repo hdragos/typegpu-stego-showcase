@@ -16,6 +16,11 @@ export interface CarrierInfo extends ImageInfo {
   readonly filledTransparency: boolean;
 }
 
+/** The image with the secret in it, and the slot stride it takes to decode it. */
+export interface EncodedResultInfo extends ImageInfo {
+  readonly slotStride: number;
+}
+
 export interface EncodeState {
   readonly carrier: CarrierInfo | null;
   /** Whether the secret to hide is the message or the file. */
@@ -23,8 +28,13 @@ export interface EncodeState {
   readonly message: string;
   /** The file to hide, once one is chosen. */
   readonly file: SecretFileInfo | null;
+  /**
+   * The slot stride chosen by hand, or null to use the largest at which the secret fits,
+   * which `selectSlotStride` works out.
+   */
+  readonly slotStride: number | null;
   /** The image with the secret in it, once it's encoded. */
-  readonly result: ImageInfo | null;
+  readonly result: EncodedResultInfo | null;
   readonly status: Status;
   readonly problem: string | null;
 }
@@ -34,6 +44,7 @@ export const initialEncodeState: EncodeState = {
   secretKind: SecretKind.TEXT,
   message: '',
   file: null,
+  slotStride: null,
   result: null,
   status: Status.IDLE,
   problem: null,
@@ -56,6 +67,11 @@ const encodeSlice = createSlice({
     fileChosen(state, action: PayloadAction<SecretFileInfo>) {
       state.file = action.payload;
       // An image encoded with the old file no longer matches it.
+      state.result = null;
+    },
+    slotStrideChosen(state, action: PayloadAction<number | null>) {
+      state.slotStride = action.payload;
+      // An image encoded with another slot stride no longer matches it.
       state.result = null;
     },
   },
@@ -102,8 +118,17 @@ const encodeSlice = createSlice({
   },
 });
 
-export const { secretKindChanged, messageChanged, fileChosen } = encodeSlice.actions;
+export const { secretKindChanged, messageChanged, fileChosen, slotStrideChosen } =
+  encodeSlice.actions;
 export const encodeReducer = encodeSlice.reducer;
+
+/** Choose the slot stride by hand, or null to use the largest that fits. */
+export function chooseSlotStride(slotStride: number | null): AppThunk {
+  return (dispatch, getState) => {
+    forgetImage(getState().encode.result?.id);
+    dispatch(slotStrideChosen(slotStride));
+  };
+}
 
 /** Switch between hiding the message and hiding the file. */
 export function changeSecretKind(secretKind: SecretKind): AppThunk {

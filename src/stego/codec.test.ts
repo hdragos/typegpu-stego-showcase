@@ -55,6 +55,19 @@ describe('hideSecret and revealSecret', () => {
     await expect(revealSecret(decoder, encoded)).rejects.toBeInstanceOf(MalformedStegoError);
   });
 
+  it('round-trip a message with a slot stride', async () => {
+    const codec = await getCodec(Algorithm.LSB, DEFAULT_CHANNEL_MASKS, 7);
+    const encoded = await hideSecret(codec, makeImage(64, 64), message);
+    expect(await revealSecret(codec, encoded)).toEqual(message);
+  });
+
+  it('find nothing with a slot stride other than the one a message was encoded with', async () => {
+    const encoder = await getCodec(Algorithm.LSB, DEFAULT_CHANNEL_MASKS, 7);
+    const encoded = await hideSecret(encoder, makeImage(64, 64), message);
+    const decoder = await getCodec(Algorithm.LSB, DEFAULT_CHANNEL_MASKS, 5);
+    await expect(revealSecret(decoder, encoded)).rejects.toBeInstanceOf(MalformedStegoError);
+  });
+
   it('find nothing in an image without a message', async () => {
     const codec = await getCodec(Algorithm.LSB, DEFAULT_CHANNEL_MASKS);
     await expect(revealSecret(codec, makeImage(64, 64))).rejects.toBeInstanceOf(
@@ -64,10 +77,18 @@ describe('hideSecret and revealSecret', () => {
 });
 
 describe('getCodec', () => {
-  it('reuses the codec while the masks stay the same', async () => {
-    const codec = await getCodec(Algorithm.LSB, masks(1, 1, 1));
-    expect(await getCodec(Algorithm.LSB, masks(1, 1, 1))).toBe(codec);
-    expect(await getCodec(Algorithm.LSB, masks(7, 7, 7))).not.toBe(codec);
+  it('reuses the codec while the masks and the slot stride stay the same', async () => {
+    const codec = await getCodec(Algorithm.LSB, masks(1, 1, 1), 7);
+    expect(await getCodec(Algorithm.LSB, masks(1, 1, 1), 7)).toBe(codec);
+    expect(await getCodec(Algorithm.LSB, masks(1, 1, 1), 5)).not.toBe(codec);
+    expect(await getCodec(Algorithm.LSB, masks(7, 7, 7), 5)).not.toBe(codec);
+  });
+
+  it('works out capacity at the default slot stride: the most an image can hold', async () => {
+    const image = makeImage(64, 64);
+    const atDefault = await getCodec(Algorithm.LSB, masks(1, 1, 1));
+    const atSeven = await getCodec(Algorithm.LSB, masks(1, 1, 1), 7);
+    expect(atDefault.capacity(image)).toBeGreaterThan(atSeven.capacity(image));
   });
 
   it('makes a codec with the masks asked for', async () => {

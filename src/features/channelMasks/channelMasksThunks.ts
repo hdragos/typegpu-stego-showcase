@@ -24,7 +24,9 @@ export function changeChannelMasks(algorithm: Algorithm, channelMasks: ChannelMa
       void dispatch(measureCarrier({ algorithm, carrierId: encode.carrier.id }));
     }
     if (decode.image !== null) {
-      void dispatch(redecodeImage({ algorithm, image: decode.image }));
+      void dispatch(
+        redecodeImage({ algorithm, image: decode.image, slotStride: decode.slotStride }),
+      );
     }
   };
 }

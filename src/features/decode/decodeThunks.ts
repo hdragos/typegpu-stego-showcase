@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import type { PixelBuffer } from 'typegpu-stego';
-import type { AppThunk, RootState } from '../../app/store';
+import type { RootState } from '../../app/store';
 import { ThunkType } from '../../constants/actions';
 import type { Algorithm } from '../../constants/algorithms';
 import type { ChannelMasks } from '../../constants/channelMasks';
@@ -56,23 +56,29 @@ export const decodeImage = createAsyncThunk<Decoded, DecodeImageArgs, ThunkConfi
     }
     const { id, previewUrl } = rememberImage(file, { file });
     const image = { id, previewUrl, name, width: pixels.width, height: pixels.height };
-    return { image, outcome: await findSecret(algorithm, getState().channelMasks, pixels) };
+    const { channelMasks, decode } = getState();
+    return { image, outcome: await findSecret(algorithm, channelMasks, decode.slotStride, pixels) };
   },
 );
 
 interface RedecodeImageArgs {
   readonly algorithm: Algorithm;
   readonly image: ImageInfo;
+  /** The slot stride to decode with. An outcome for a slot stride since replaced is dropped. */
+  readonly slotStride: number;
 }
 
-/** Decode the image on screen again, such as with new channel masks. It never rejects either. */
+/**
+ * Decode the image on screen again, such as with new channel masks or another slot stride.
+ * It never rejects either.
+ */
 export const redecodeImage = createAsyncThunk<DecodeOutcome, RedecodeImageArgs, ThunkConfig>(
   ThunkType.REDECODE_IMAGE,
-  async ({ algorithm, image }, { getState }) => {
+  async ({ algorithm, image, slotStride }, { getState }) => {
     forgetFoundFile();
     try {
       const pixels = await readPixels(recallFile(image.id));
-      return await findSecret(algorithm, getState().channelMasks, pixels);
+      return await findSecret(algorithm, getState().channelMasks, slotStride, pixels);
     } catch (caught) {
       return notFound(caught);
     }
@@ -83,10 +89,11 @@ export const redecodeImage = createAsyncThunk<DecodeOutcome, RedecodeImageArgs, 
 async function findSecret(
   algorithm: Algorithm,
   channelMasks: ChannelMasks,
+  slotStride: number,
   pixels: PixelBuffer,
 ): Promise<DecodeOutcome> {
   try {
-    const codec = await getCodec(algorithm, channelMasks);
+    const codec = await getCodec(algorithm, channelMasks, slotStride);
     const secret = await revealSecret(codec, pixels);
     if (secret.kind === SecretKind.TEXT) {
       return { found: true, secret };
@@ -102,14 +109,4 @@ async function findSecret(
 
 function notFound(caught: unknown): DecodeOutcome {
   return { found: false, problem: describeProblem(caught) };
-}
-
-/** Decode the image just encoded on the encode page. */
-export function decodeEncodedResult(algorithm: Algorithm): AppThunk {
-  return (dispatch, getState) => {
-    const result = getState().encode.result;
-    if (result !== null) {
-      void dispatch(decodeImage({ algorithm, file: recallFile(result.id), name: result.name }));
-    }
-  };
 }

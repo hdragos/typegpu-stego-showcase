@@ -2,6 +2,7 @@
 // show them.
 
 import { MAX_MASK, MIN_MASK } from './channelMasks';
+import { MIN_SLOT_STRIDE } from './slotStride';
 import { Status } from './status';
 
 /** What the app says while it works. It says nothing when idle. */
@@ -22,15 +23,16 @@ export const Problem = {
     "That doesn't fit in this image. Hide something smaller, choose a bigger image, or " +
     'select more bits in the channel masks.',
   NO_MESSAGE:
-    "This image doesn't hold a message with these channel masks. If it was encoded with " +
-    'others, change them to match. If not, the image may have changed since, for example ' +
-    'by being saved as a JPEG or sent through a chat app.',
+    "This image doesn't hold a message with these channel masks and slot stride. If it was " +
+    'encoded with others, change them to match. If not, the image may have changed since, ' +
+    'for example by being saved as a JPEG or sent through a chat app.',
   NOT_TEXT: "This image holds hidden data, but it's neither text nor a file hidden by this app.",
   UNREADABLE_FILE:
     "This image holds a file, but it's damaged, or in a newer format than this app reads.",
   FILE_NAME_TOO_LONG: 'The file name is too long to hide.',
   MASK_OUT_OF_RANGE: `Each mask is a whole number from ${MIN_MASK} to ${MAX_MASK}.`,
   NO_BITS_SELECTED: 'Select at least one bit.',
+  SLOT_STRIDE_NOT_WHOLE: `A slot stride is a whole number, ${MIN_SLOT_STRIDE} or more.`,
   /** Starts the description of an error nobody planned for. */
   UNEXPECTED: 'Something went wrong:',
 } as const;

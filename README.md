@@ -16,6 +16,12 @@ Both pages share the channel masks: which bits of red, green and blue hold the
 message. The default, 1, 1, 1, is the lowest bit of each. Change them by number, or
 bit by bit. An image decodes only with the masks it was encoded with.
 
+The slot stride is the distance between the bits that hold the secret. On the encode
+page it's the largest at which the secret fits, so a short message spreads over the
+whole image instead of filling its top rows, and it follows the secret as you type.
+Type another to choose it yourself. An image decodes only with the slot stride it was
+encoded with: the encoded image's caption says which, and Decode it fills it in.
+
 To compare an encoded image with the original, switch on its onion skin, as in
 GitHub's image diffs. It lays the encoded image over the original, with a slider to
 fade from one to the other.
@@ -41,7 +47,8 @@ pnpm dev
 - `src/app/`: the Redux store, the router, and the layout every page shares, with its
   toolbar.
 - `src/features/`: one folder per page, `encode/` and `decode/`, each with its Redux
-  slice and thunks, and `channelMasks/`, for the masks both pages share.
+  slice and thunks, `channelMasks/`, for the masks both pages share, and `slotStride/`,
+  for the slot stride box both pages use.
 - `src/components/`: generic UI, such as buttons, dropdown menus, panes and the image
   viewer. It knows nothing about steganography.
 - `src/stego/`: the app's logic that isn't UI: the codec, reading and saving images,

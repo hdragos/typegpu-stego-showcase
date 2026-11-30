@@ -8,12 +8,12 @@ import { Panel } from '../../components/Panel';
 import type { Algorithm } from '../../constants/algorithms';
 import { Operation } from '../../constants/operations';
 import { pathFor } from '../../constants/routes';
-import type { ImageInfo } from '../../stego/imageStore';
-import { decodeEncodedResult } from '../decode/decodeThunks';
+import { decodeEncodedResult } from '../decode/decodeSlice';
+import type { EncodedResultInfo } from './encodeSlice';
 
 interface EncodedResultProps {
   readonly algorithm: Algorithm;
-  readonly result: ImageInfo;
+  readonly result: EncodedResultInfo;
 }
 
 /**
@@ -60,7 +60,7 @@ export function EncodedResult({ algorithm, result }: EncodedResultProps) {
                 afterLabel: 'Encoded',
               }
         }
-        caption="It now holds your secret. Keep it as a PNG, and share it as a file: apps that compress images, such as most chat apps, destroy the secret."
+        caption={`It now holds your secret. To decode it, use slot stride ${result.slotStride} and the same channel masks. Keep it as a PNG, and share it as a file: apps that compress images, such as most chat apps, destroy the secret.`}
       />
     </Panel>
   );
