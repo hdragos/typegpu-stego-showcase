@@ -4,7 +4,7 @@
 }
 
 .label {
-  font-weight: 600;
+  font-family: var(--heading-font);
   font-size: 0.95rem;
 }
 

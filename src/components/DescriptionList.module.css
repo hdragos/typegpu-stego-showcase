@@ -13,6 +13,7 @@
 .term {
   flex: none;
   color: var(--muted);
+  font-family: var(--heading-font);
 }
 
 /* Long details, such as a file name, wrap rather than widen the list. */

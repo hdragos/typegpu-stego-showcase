@@ -1,10 +1,25 @@
 .header {
-  margin-bottom: 16px;
+  display: grid;
+  gap: 8px;
+  margin-bottom: 28px;
 }
 
+/* A blue band, led by a strip of red, yellow and green blocks. */
 .title {
-  margin: 0 0 4px;
-  font-size: 1.6rem;
+  margin: 0;
+  padding: 6px 16px 2px 40px;
+  background: linear-gradient(
+    to right,
+    var(--red) 0 8px,
+    var(--yellow) 8px 16px,
+    var(--green) 16px 24px,
+    var(--blue) 24px
+  );
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: 2.2rem;
+  font-weight: normal;
+  line-height: 1.2;
 }
 
 .description {

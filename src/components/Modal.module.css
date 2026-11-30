@@ -3,7 +3,7 @@
   width: min(760px, calc(100% - 32px));
   max-height: calc(100% - 32px);
   padding: 20px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--text);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
@@ -22,7 +22,9 @@
 
 .title {
   margin: 0;
+  font-family: var(--heading-font);
   font-size: 1.2rem;
+  font-weight: normal;
 }
 
 .description {
