@@ -1,6 +1,6 @@
 /* The colours, sizes and fonts every component shares. The look is Teletext's: its colours,
    softened to be easier on the eye, square corners, no shadows, and a blocky font for
-   headings and labels. Dark only for now; light mode is #12. */
+   headings and labels. Dark only for now; light mode is #2. */
 
 /* Bedstead redraws the Teletext character generator's letters. It's in the public domain:
    https://bjh21.me.uk/bedstead/ */
