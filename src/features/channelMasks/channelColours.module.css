@@ -1,5 +1,6 @@
-/* One class per Channel value: the channel's Teletext colour, for its name and for the bits
-   its mask selects. A selected bit's digit is light on every channel. */
+/* One class per Channel value: the channel's Teletext colour, for its name, the bits its
+   mask selects, and the outline of a focused box or bit. A selected bit's digit is light on
+   every channel. */
 
 .red,
 .green,
@@ -11,16 +12,19 @@
   --label-colour: var(--red);
   --term-colour: var(--red);
   --toggle-on: var(--red);
+  --focus-colour: var(--red);
 }
 
 .green {
   --label-colour: var(--green);
   --term-colour: var(--green);
   --toggle-on: var(--green);
+  --focus-colour: var(--green);
 }
 
 .blue {
   --label-colour: var(--blue);
   --term-colour: var(--blue);
   --toggle-on: var(--blue);
+  --focus-colour: var(--blue);
 }
