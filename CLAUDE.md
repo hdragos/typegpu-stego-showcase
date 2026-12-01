@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 A browser demo for [typegpu-stego](https://github.com/hdragos/typegpu-stego): hide a
-message in an image, and reveal it again. It will be published with GitHub Pages.
+message in an image, and reveal it again. It's published with GitHub Pages, at
+https://hdragos.github.io/typegpu-stego-showcase/, by `.github/workflows/deploy.yml`.
 
 - The library comes from the sibling folder through `link:../typegpu-stego`. Build it
   (`pnpm build` there) before working here.

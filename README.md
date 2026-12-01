@@ -1,5 +1,7 @@
 # Stegodon
 
+**Try it at [hdragos.github.io/typegpu-stego-showcase](https://hdragos.github.io/typegpu-stego-showcase/).**
+
 Hide a secret message in an image, and reveal it again, in your browser. A showcase
 for [typegpu-stego](https://github.com/hdragos/typegpu-stego), which hides data in the
 lowest bits of an image's pixels, on the GPU through [TypeGPU](https://typegpu.com)
@@ -41,6 +43,13 @@ cd ../typegpu-stego-showcase
 pnpm install
 pnpm dev
 ```
+
+## Deployment
+
+Every push to `main` deploys the app to GitHub Pages, through the `Build and deploy`
+workflow. It builds the library from a release tag, `LIBRARY_TAG` in
+`.github/workflows/deploy.yml`, rather than its latest code. Pull requests run the same
+checks and build, without deploying.
 
 ## Project layout
 

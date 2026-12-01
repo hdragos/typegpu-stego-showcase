@@ -1,0 +1,78 @@
+name: Build and deploy
+
+# Checks and builds the showcase on every pull request, and deploys it to GitHub Pages on
+# every push to main. The showcase uses the library from a sibling folder
+# (link:../typegpu-stego), so the library's release tag is checked out and built next to
+# it first.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # The library release the showcase is built with. Raise it to use a newer one.
+  LIBRARY_TAG: v0.1.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: typegpu-stego-showcase
+      - uses: actions/checkout@v4
+        with:
+          repository: hdragos/typegpu-stego
+          ref: ${{ env.LIBRARY_TAG }}
+          path: typegpu-stego
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: typegpu-stego-showcase/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the library
+        working-directory: typegpu-stego
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Install the showcase
+        working-directory: typegpu-stego-showcase
+        run: pnpm install --frozen-lockfile
+      - name: Check the showcase
+        working-directory: typegpu-stego-showcase
+        run: |
+          pnpm run format:check
+          pnpm run lint
+          pnpm run typecheck
+          pnpm run test
+      - name: Build the showcase
+        working-directory: typegpu-stego-showcase
+        run: pnpm run build
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: typegpu-stego-showcase/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # One deployment at a time; a newer push waits for the one running to finish.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
