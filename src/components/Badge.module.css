@@ -1,0 +1,29 @@
+/* Outlined rather than filled, so a badge beside a panel's title band doesn't read as a
+   second title. One class per BadgeTone value. */
+
+.badge {
+  padding: 1px 8px 0;
+  border: 1px solid currentColor;
+  font-family: var(--heading-font);
+  font-size: 0.9rem;
+}
+
+.red {
+  color: var(--red);
+}
+
+.green {
+  color: var(--green);
+}
+
+.yellow {
+  color: var(--yellow);
+}
+
+.magenta {
+  color: var(--magenta);
+}
+
+.cyan {
+  color: var(--cyan);
+}

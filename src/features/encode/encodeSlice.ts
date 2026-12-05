@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { CodecBackend } from 'typegpu-stego';
 import type { AppThunk } from '../../app/store';
 import { Operation } from '../../constants/operations';
 import { SecretKind } from '../../constants/secrets';
@@ -16,9 +17,13 @@ export interface CarrierInfo extends ImageInfo {
   readonly filledTransparency: boolean;
 }
 
-/** The image with the secret in it, and the slot stride it takes to decode it. */
+/**
+ * The image with the secret in it, the slot stride it takes to decode it, and the backend,
+ * the CPU or the GPU, that encoded it.
+ */
 export interface EncodedResultInfo extends ImageInfo {
   readonly slotStride: number;
+  readonly backend: CodecBackend;
 }
 
 export interface EncodeState {

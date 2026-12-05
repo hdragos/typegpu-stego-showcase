@@ -11,6 +11,14 @@
   gap: 12px;
 }
 
+/* The title, and the badge beside it, if any. */
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 /* A coloured band, as a Teletext page labels its sections. A layout can pick the colour
    for the panels it holds, through --panel-color. */
 .title {

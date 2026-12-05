@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { CodecBackend } from 'typegpu-stego';
 import { createAppStore } from '../../app/store';
 import { Algorithm } from '../../constants/algorithms';
 import { Bug } from '../../constants/messages';
@@ -35,6 +36,7 @@ const result = {
   height: 4,
   previewUrl: 'blob:result',
   slotStride: 7,
+  backend: CodecBackend.GPU,
 };
 const loadArgs = { algorithm: Algorithm.LSB, file: null };
 

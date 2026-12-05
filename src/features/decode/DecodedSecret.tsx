@@ -8,15 +8,22 @@ import { TextArea } from '../../components/TextArea';
 import { STATUS_MESSAGE } from '../../constants/messages';
 import { SecretKind } from '../../constants/secrets';
 import { formatBytes } from '../../stego/format';
+import { BackendBadge } from '../BackendBadge';
 
-/** The control pane: the secret found in the image, a message or a file, or why there's none. */
+/**
+ * The control pane: the secret found in the image, a message or a file, with a badge for
+ * the backend that found it, or why there's none.
+ */
 export function DecodedSecret() {
   const { outcome, status } = useAppSelector((state) => state.decode);
   const statusMessage = STATUS_MESSAGE[status];
   const secret = outcome?.found === true ? outcome.secret : null;
 
   return (
-    <Panel title="Secret">
+    <Panel
+      title="Secret"
+      badge={outcome?.found === true ? <BackendBadge backend={outcome.backend} /> : undefined}
+    >
       {secret?.kind === SecretKind.FILE ? (
         <>
           <DescriptionList

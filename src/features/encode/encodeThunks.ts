@@ -83,7 +83,7 @@ export const measureCarrier = createAsyncThunk<MeasuredCarrier, MeasureCarrierAr
 
 /**
  * Hide the secret, the message or the file, in the carrier, and keep the result as a PNG,
- * with the slot stride it was encoded with.
+ * with the slot stride it was encoded with and the backend that encoded it.
  */
 export const encodeSecret = createAsyncThunk<EncodedResultInfo, Algorithm, ThunkConfig>(
   ThunkType.ENCODE_SECRET,
@@ -99,7 +99,7 @@ export const encodeSecret = createAsyncThunk<EncodedResultInfo, Algorithm, Thunk
       }
       const slotStride = selectSlotStride(getState());
       const codec = await getCodec(algorithm, getState().channelMasks, slotStride);
-      const encoded = await hideSecret(codec, recallPixels(carrier.id), secret);
+      const { value: encoded, backend } = await hideSecret(codec, recallPixels(carrier.id), secret);
       const png = await toPng(encoded);
       forgetImage(getState().encode.result?.id);
       const { id, previewUrl } = rememberImage(png, { file: png });
@@ -110,6 +110,7 @@ export const encodeSecret = createAsyncThunk<EncodedResultInfo, Algorithm, Thunk
         width: encoded.width,
         height: encoded.height,
         slotStride,
+        backend,
       };
     } catch (caught) {
       return rejectWithValue(describeProblem(caught));

@@ -85,7 +85,10 @@ export const redecodeImage = createAsyncThunk<DecodeOutcome, RedecodeImageArgs, 
   },
 );
 
-/** The secret hidden in `pixels`, or why there's none. A file found is kept, to download. */
+/**
+ * The secret hidden in `pixels` and the backend that found it, or why there's none. A file
+ * found is kept, to download.
+ */
 async function findSecret(
   algorithm: Algorithm,
   channelMasks: ChannelMasks,
@@ -94,14 +97,14 @@ async function findSecret(
 ): Promise<DecodeOutcome> {
   try {
     const codec = await getCodec(algorithm, channelMasks, slotStride);
-    const secret = await revealSecret(codec, pixels);
+    const { value: secret, backend } = await revealSecret(codec, pixels);
     if (secret.kind === SecretKind.TEXT) {
-      return { found: true, secret };
+      return { found: true, secret, backend };
     }
     const content = new Blob([secret.content], { type: DOWNLOAD_TYPE });
     const file = rememberSecretFile(content, secret.name);
     foundFileId = file.id;
-    return { found: true, secret: { kind: SecretKind.FILE, file } };
+    return { found: true, secret: { kind: SecretKind.FILE, file }, backend };
   } catch (caught) {
     return notFound(caught);
   }
