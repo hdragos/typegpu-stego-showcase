@@ -1,4 +1,5 @@
 import { createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit';
+import type { CodecBackend } from 'typegpu-stego';
 import type { AppThunk } from '../../app/store';
 import type { Algorithm } from '../../constants/algorithms';
 import { Problem } from '../../constants/messages';
@@ -15,9 +16,9 @@ export type FoundSecret =
   | { readonly kind: typeof SecretKind.TEXT; readonly message: string }
   | { readonly kind: typeof SecretKind.FILE; readonly file: SecretFileInfo };
 
-/** What decoding an image found: its secret, or why it has none. */
+/** What decoding an image found: its secret and the backend that found it, or why it has none. */
 export type DecodeOutcome =
-  | { readonly found: true; readonly secret: FoundSecret }
+  | { readonly found: true; readonly secret: FoundSecret; readonly backend: CodecBackend }
   | { readonly found: false; readonly problem: string };
 
 export interface DecodeState {

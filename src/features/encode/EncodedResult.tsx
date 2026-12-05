@@ -8,6 +8,7 @@ import { Panel } from '../../components/Panel';
 import type { Algorithm } from '../../constants/algorithms';
 import { Operation } from '../../constants/operations';
 import { pathFor } from '../../constants/routes';
+import { BackendBadge } from '../BackendBadge';
 import { decodeEncodedResult } from '../decode/decodeSlice';
 import type { EncodedResultInfo } from './encodeSlice';
 
@@ -17,8 +18,8 @@ interface EncodedResultProps {
 }
 
 /**
- * Below the panes: the encoded image, to download, or to decode straight away. Its onion
- * skin lays it over the original, to compare them.
+ * Below the panes: the encoded image, to download, or to decode straight away, with a badge
+ * for the backend that encoded it. Its onion skin lays it over the original, to compare them.
  */
 export function EncodedResult({ algorithm, result }: EncodedResultProps) {
   const dispatch = useAppDispatch();
@@ -33,6 +34,7 @@ export function EncodedResult({ algorithm, result }: EncodedResultProps) {
   return (
     <Panel
       title="Encoded image"
+      badge={<BackendBadge backend={result.backend} />}
       actions={
         <>
           <ButtonLink href={result.previewUrl} download={result.name}>

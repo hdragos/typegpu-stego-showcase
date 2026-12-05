@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import { CodecBackend } from 'typegpu-stego';
 import { createAppStore } from '../../app/store';
 import { Algorithm } from '../../constants/algorithms';
 import { SecretKind } from '../../constants/secrets';
@@ -27,6 +28,7 @@ const notFound: DecodeOutcome = { found: false, problem: 'No message.' };
 const found: DecodeOutcome = {
   found: true,
   secret: { kind: SecretKind.TEXT, message: 'Meet at noon.' },
+  backend: CodecBackend.GPU,
 };
 
 describe('decodeReducer', () => {
@@ -89,7 +91,7 @@ describe('decodeEncodedResult', () => {
     const store = createAppStore();
     const png = new Blob();
     const { id, previewUrl } = rememberImage(png, { file: png });
-    const encoded = { ...image, id, previewUrl, slotStride: 19320 };
+    const encoded = { ...image, id, previewUrl, slotStride: 19320, backend: CodecBackend.GPU };
     store.dispatch(encodeSecret.fulfilled(encoded, 'request', Algorithm.LSB));
     store.dispatch(decodeEncodedResult(Algorithm.LSB));
     expect(store.getState().decode.slotStride).toBe(19320);

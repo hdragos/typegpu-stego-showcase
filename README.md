@@ -28,6 +28,10 @@ To compare an encoded image with the original, switch on its onion skin, as in
 GitHub's image diffs. It lays the encoded image over the original, with a slider to
 fade from one to the other.
 
+A badge beside each result's title says which backend produced it: GPU, or CPU. The
+library picks one for every encode and decode. It runs on the CPU without WebGPU, and
+for images too small for the GPU to pay off, or too large for it.
+
 ## Running it
 
 The app uses the library from a sibling folder, so clone both side by side, and build

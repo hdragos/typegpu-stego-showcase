@@ -20,6 +20,19 @@ export const NoticeKind = {
 } as const;
 export type NoticeKind = (typeof NoticeKind)[keyof typeof NoticeKind];
 
+/**
+ * The Teletext colours a badge can take. Blue is left out: as text on the dark
+ * background, it's too dark to read.
+ */
+export const BadgeTone = {
+  RED: 'red',
+  GREEN: 'green',
+  YELLOW: 'yellow',
+  MAGENTA: 'magenta',
+  CYAN: 'cyan',
+} as const;
+export type BadgeTone = (typeof BadgeTone)[keyof typeof BadgeTone];
+
 /** The ARIA role each kind of notice is announced with. */
 export const NOTICE_ROLE = {
   [NoticeKind.STATUS]: 'status',
