@@ -30,6 +30,8 @@ interface ImageViewerProps {
   readonly height: number;
   /** More controls for the viewer's bar, such as choosing another image. */
   readonly actions?: ReactNode;
+  /** A status line right under the image, such as how it was made, above the caption. */
+  readonly status?: ReactNode;
   /** A line under the image. */
   readonly caption?: ReactNode;
   /**
@@ -50,6 +52,7 @@ export function ImageViewer({
   width,
   height,
   actions,
+  status,
   caption,
   onionSkin,
 }: ImageViewerProps) {
@@ -167,6 +170,7 @@ export function ImageViewer({
           style={shownOnionSkin === undefined ? imageSize : { ...imageSize, opacity }}
         />
       </div>
+      {status}
       {caption !== undefined && <figcaption className={styles.caption}>{caption}</figcaption>}
     </figure>
   );

@@ -23,10 +23,11 @@ const image: ImageInfo = {
   height: 4,
   previewUrl: 'blob:image',
 };
-const notFound: DecodeOutcome = { found: false, problem: 'No message.' };
+const notFound: DecodeOutcome = { found: false, problem: 'No message.', runId: 'failed run' };
 const found: DecodeOutcome = {
   found: true,
   secret: { kind: SecretKind.TEXT, message: 'Meet at noon.' },
+  runId: 'run',
 };
 
 describe('decodeReducer', () => {
@@ -89,7 +90,7 @@ describe('decodeEncodedResult', () => {
     const store = createAppStore();
     const png = new Blob();
     const { id, previewUrl } = rememberImage(png, { file: png });
-    const encoded = { ...image, id, previewUrl, slotStride: 19320 };
+    const encoded = { ...image, id, previewUrl, slotStride: 19320, runId: 'run' };
     store.dispatch(encodeSecret.fulfilled(encoded, 'request', Algorithm.LSB));
     store.dispatch(decodeEncodedResult(Algorithm.LSB));
     expect(store.getState().decode.slotStride).toBe(19320);

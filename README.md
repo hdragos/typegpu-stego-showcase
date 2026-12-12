@@ -24,6 +24,13 @@ whole image instead of filling its top rows, and it follows the secret as you ty
 Type another to choose it yourself. An image decodes only with the slot stride it was
 encoded with: the encoded image's caption says which, and Decode it fills it in.
 
+Under the encoded image, and under the image being decoded, a status line says how the
+run went: the algorithm, whether the GPU or the CPU ran it and how long it took, the
+image's size, the secret's size, and the settings. The library picks the backend by
+itself. With a GPU, it runs images of 65,536 pixels (256 × 256) or more there, up to what the
+GPU can hold, and smaller images on the CPU, where they're faster. Without one,
+everything runs on the CPU. Every run goes in a run log, which keeps the latest 100.
+
 To compare an encoded image with the original, switch on its onion skin, as in
 GitHub's image diffs. It lays the encoded image over the original, with a slider to
 fade from one to the other.
@@ -56,8 +63,8 @@ checks and build, without deploying.
 - `src/app/`: the Redux store, the router, and the layout every page shares, with its
   toolbar.
 - `src/features/`: one folder per page, `encode/` and `decode/`, each with its Redux
-  slice and thunks, `channelMasks/`, for the masks both pages share, and `slotStride/`,
-  for the slot stride box both pages use.
+  slice and thunks, `channelMasks/`, for the masks both pages share, `slotStride/`, for
+  the slot stride box both pages use, and `runLog/`, for the runs both pages log.
 - `src/components/`: generic UI, such as buttons, dropdown menus, panes and the image
   viewer. It knows nothing about steganography.
 - `src/stego/`: the app's logic that isn't UI: the codec, reading and saving images,

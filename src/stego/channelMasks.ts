@@ -6,6 +6,7 @@ import {
   BITS_PER_MASK,
   Channel,
   CHANNELS,
+  MASKS_SEPARATOR,
   MAX_MASK,
   MIN_MASK,
   type ChannelMasks,
@@ -81,6 +82,11 @@ function selectedBits(mask: number): number {
     count += (mask >> bit) & 1;
   }
   return count;
+}
+
+/** The masks as one line, red's, green's and blue's, as in `1, 1, 1`. */
+export function formatMasks(channelMasks: ChannelMasks): string {
+  return toLibraryMasks(channelMasks).join(MASKS_SEPARATOR);
 }
 
 /** A mask in binary, the highest bit first, as in `00000101`. */

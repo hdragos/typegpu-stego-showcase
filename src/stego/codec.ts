@@ -4,6 +4,7 @@ import {
   GpuBackendError,
   GpuLsbCodec,
   requestGpuDevice,
+  type CodecBackend,
   type PixelBuffer,
   type StegoCodec,
 } from 'typegpu-stego';
@@ -11,7 +12,30 @@ import { Algorithm } from '../constants/algorithms';
 import type { ChannelMasks } from '../constants/channelMasks';
 import { DEFAULT_SLOT_STRIDE } from '../constants/slotStride';
 import { sameMasks, toLibraryMasks } from './channelMasks';
+import { describeProblem } from './problems';
 import { packSecret, unpackSecret, type Secret } from './secrets';
+
+/** A codec that says which backend, the CPU or the GPU, runs a call on an image. */
+export interface PageCodec extends StegoCodec {
+  backendFor(carrierImage: PixelBuffer): CodecBackend;
+}
+
+/**
+ * How a codec call went: the backend that ran it, when it started and how long it took,
+ * and what it gave back, or what went wrong, in plain words.
+ */
+export type CodecRun<T> = {
+  readonly backend: CodecBackend;
+  /** When it started, in milliseconds since the Unix epoch. */
+  readonly startedAt: number;
+  readonly durationMs: number;
+} & (
+  | { readonly succeeded: true; readonly value: T }
+  | { readonly succeeded: false; readonly problem: string }
+);
+
+/** A call that fails on the GPU is tried once more, and the retry runs on the CPU. */
+const MAX_TRIES = 2;
 
 let device: Promise<GPUDevice | null> | undefined;
 
@@ -24,7 +48,7 @@ function getDevice(): Promise<GPUDevice | null> {
 interface KeptCodec {
   readonly channelMasks: ChannelMasks;
   readonly slotStride: number;
-  readonly codec: Promise<StegoCodec>;
+  readonly codec: Promise<PageCodec>;
 }
 
 /** The latest codec made for each algorithm. */
@@ -40,7 +64,7 @@ export function getCodec(
   algorithm: Algorithm,
   channelMasks: ChannelMasks,
   slotStride: number = DEFAULT_SLOT_STRIDE,
-): Promise<StegoCodec> {
+): Promise<PageCodec> {
   const kept = codecs.get(algorithm);
   if (
     kept !== undefined &&
@@ -58,7 +82,7 @@ async function createCodec(
   algorithm: Algorithm,
   channelMasks: ChannelMasks,
   slotStride: number,
-): Promise<StegoCodec> {
+): Promise<PageCodec> {
   // The device is already found, so the codec is built from it, rather than through
   // createLsbCodec, which would look for another one.
   const gpuDevice = await getDevice();
@@ -68,32 +92,67 @@ async function createCodec(
   }
 }
 
-/** Hide `secret` in a copy of `carrier`. */
+/**
+ * Hide `secret` in a copy of `carrier`. The run times the codec alone. Packing the secret
+ * comes first, and throws if the secret can't be packed.
+ */
 export async function hideSecret(
-  codec: StegoCodec,
+  codec: PageCodec,
   carrier: PixelBuffer,
   secret: Secret,
-): Promise<PixelBuffer> {
+): Promise<CodecRun<PixelBuffer>> {
   const payload = await packSecret(secret);
-  return retryAfterGpuFailure(() => codec.encode(carrier, payload));
-}
-
-/** Read the secret hidden in `image`. */
-export async function revealSecret(codec: StegoCodec, image: PixelBuffer): Promise<Secret> {
-  return unpackSecret(await retryAfterGpuFailure(() => codec.decode(image)));
+  return runOnCodec(codec, carrier, () => codec.encode(carrier, payload));
 }
 
 /**
- * Run `call`, and once more if the GPU failed. When the GPU device is lost, the call
- * running at that moment fails, and the codec runs every later call on the CPU.
+ * Read the secret hidden in `image`. The run times the codec alone, and fails as well if
+ * the bytes it found aren't a secret.
  */
-async function retryAfterGpuFailure<T>(call: () => Promise<T>): Promise<T> {
+export async function revealSecret(
+  codec: PageCodec,
+  image: PixelBuffer,
+): Promise<CodecRun<Secret>> {
+  const run = await runOnCodec(codec, image, () => codec.decode(image));
+  if (!run.succeeded) {
+    return run;
+  }
+  const { backend, startedAt, durationMs } = run;
   try {
-    return await call();
+    return {
+      backend,
+      startedAt,
+      durationMs,
+      succeeded: true,
+      value: await unpackSecret(run.value),
+    };
   } catch (caught) {
-    if (caught instanceof GpuBackendError) {
-      return call();
+    return { backend, startedAt, durationMs, succeeded: false, problem: describeProblem(caught) };
+  }
+}
+
+/**
+ * Run `call` on `image`, and time it. When the GPU device is lost, the call running at that
+ * moment fails, and the codec runs every later call on the CPU, so it's tried once more.
+ * The run is that of the last try.
+ */
+async function runOnCodec<T>(
+  codec: PageCodec,
+  image: PixelBuffer,
+  call: () => Promise<T>,
+  triesLeft: number = MAX_TRIES,
+): Promise<CodecRun<T>> {
+  const backend = codec.backendFor(image);
+  const startedAt = Date.now();
+  const start = performance.now();
+  try {
+    const value = await call();
+    return { backend, startedAt, durationMs: performance.now() - start, succeeded: true, value };
+  } catch (caught) {
+    if (caught instanceof GpuBackendError && triesLeft > 1) {
+      return runOnCodec(codec, image, call, triesLeft - 1);
     }
-    throw caught;
+    const durationMs = performance.now() - start;
+    return { backend, startedAt, durationMs, succeeded: false, problem: describeProblem(caught) };
   }
 }

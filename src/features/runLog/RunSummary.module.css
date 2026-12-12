@@ -1,0 +1,24 @@
+.summary {
+  color: var(--muted);
+}
+
+.succeeded {
+  color: var(--green);
+}
+
+.failed {
+  color: var(--problem);
+}
+
+/* The backend and the time: what the summary is mostly there to say. */
+.key {
+  color: var(--text);
+}
+
+.detail {
+  color: var(--muted);
+}
+
+.separator {
+  color: var(--border);
+}

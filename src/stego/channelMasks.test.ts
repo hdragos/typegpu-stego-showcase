@@ -4,6 +4,7 @@ import { Problem } from '../constants/messages';
 import {
   bitsPerPixel,
   formatMask,
+  formatMasks,
   masksToTexts,
   parseMask,
   readMaskDraft,
@@ -68,6 +69,12 @@ describe('sameMasks', () => {
   it('compares every channel', () => {
     expect(sameMasks(masks(1, 2, 3), masks(1, 2, 3))).toBe(true);
     expect(sameMasks(masks(1, 2, 3), masks(1, 2, 4))).toBe(false);
+  });
+});
+
+describe('formatMasks', () => {
+  it('lists the masks as red, green, blue, on one line', () => {
+    expect(formatMasks(masks(1, 2, 3))).toBe('1, 2, 3');
   });
 });
 

@@ -70,6 +70,13 @@ export function packedFileSize(name: string, contentSize: number): number {
   return NAME_OFFSET + textToBytes(name).length + contentSize;
 }
 
+/** How big a secret is to the user: a message's UTF-8 bytes, or a file's content. */
+export function secretSize(secret: Secret): number {
+  return secret.kind === SecretKind.TEXT
+    ? textToBytes(secret.message).length
+    : secret.content.length;
+}
+
 /** The bytes to hide for `secret`. */
 export async function packSecret(secret: Secret): Promise<Uint8Array<ArrayBuffer>> {
   if (secret.kind === SecretKind.TEXT) {

@@ -44,5 +44,8 @@ export const MAX_MASK = (1 << BITS_PER_MASK) - 1;
 export const BINARY_RADIX = 2;
 export const BINARY_PADDING = '0';
 
+/** Between the masks when all three are written on one line, as in `1, 1, 1`. */
+export const MASKS_SEPARATOR = ', ';
+
 /** The name of the Redux slice that keeps the masks, which is also its key in the state. */
 export const CHANNEL_MASKS_SLICE = 'channelMasks';
