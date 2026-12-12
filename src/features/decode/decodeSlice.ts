@@ -15,10 +15,14 @@ export type FoundSecret =
   | { readonly kind: typeof SecretKind.TEXT; readonly message: string }
   | { readonly kind: typeof SecretKind.FILE; readonly file: SecretFileInfo };
 
-/** What decoding an image found: its secret, or why it has none. */
+/**
+ * What decoding an image found: its secret, or why it has none, with the id of the run that
+ * decoded it, in the run log. The id is null when no codec ran, such as for an image that
+ * couldn't be read.
+ */
 export type DecodeOutcome =
-  | { readonly found: true; readonly secret: FoundSecret }
-  | { readonly found: false; readonly problem: string };
+  | { readonly found: true; readonly secret: FoundSecret; readonly runId: string }
+  | { readonly found: false; readonly problem: string; readonly runId: string | null };
 
 export interface DecodeState {
   /** The image being decoded, once it's been read. */
@@ -65,7 +69,8 @@ const decodeSlice = createSlice({
       })
       .addMatcher(isAnyOf(decodeImage.rejected, redecodeImage.rejected), (state, action) => {
         state.status = Status.IDLE;
-        state.outcome = { found: false, problem: action.error.message ?? Problem.UNEXPECTED };
+        const problem = action.error.message ?? Problem.UNEXPECTED;
+        state.outcome = { found: false, problem, runId: null };
       });
   },
 });

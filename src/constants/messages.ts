@@ -54,3 +54,13 @@ export const ByteUnit = {
   ONE: 'byte',
   MANY: 'bytes',
 } as const;
+
+/** The unit after a duration: milliseconds below a second, and seconds from there. */
+export const DurationUnit = {
+  MILLISECONDS: 'ms',
+  SECONDS: 's',
+} as const;
+
+/** Between an image's width and height, and the unit after them, as in "1280 × 800 pixels". */
+export const SIZE_SEPARATOR = ' × ';
+export const PIXEL_UNIT = 'pixels';

@@ -5,6 +5,7 @@ import {
   NotTextError,
   packedFileSize,
   packSecret,
+  secretSize,
   textToBytes,
   UnreadableFileError,
   unpackSecret,
@@ -63,6 +64,16 @@ describe('packSecret and unpackSecret', () => {
     await expect(unpackSecret(new Uint8Array([0xff, 0xfe, 0xfd]))).rejects.toBeInstanceOf(
       NotTextError,
     );
+  });
+});
+
+describe('secretSize', () => {
+  it("counts a message's UTF-8 bytes", () => {
+    expect(secretSize({ kind: SecretKind.TEXT, message: 'Café' })).toBe(5);
+  });
+
+  it("counts a file's content, without its name", () => {
+    expect(secretSize(file)).toBe(content.length);
   });
 });
 

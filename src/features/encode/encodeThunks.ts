@@ -3,6 +3,7 @@ import type { RootState } from '../../app/store';
 import { ThunkType } from '../../constants/actions';
 import type { Algorithm } from '../../constants/algorithms';
 import { Problem } from '../../constants/messages';
+import { Operation } from '../../constants/operations';
 import { SecretKind } from '../../constants/secrets';
 import { getCodec, hideSecret } from '../../stego/codec';
 import { encodedFileName } from '../../stego/format';
@@ -11,7 +12,9 @@ import { readCarrier, toPng } from '../../stego/images';
 import { describeProblem } from '../../stego/problems';
 import { loadSample } from '../../stego/sample';
 import { recallSecretFile } from '../../stego/secretFiles';
-import type { Secret } from '../../stego/secrets';
+import { secretSize, type Secret } from '../../stego/secrets';
+import { createRunLog } from '../runLog/runLog';
+import { runLogged } from '../runLog/runLogSlice';
 import { selectSlotStride } from './encodeSelectors';
 import type { CarrierInfo, EncodedResultInfo, EncodeState } from './encodeSlice';
 
@@ -83,11 +86,12 @@ export const measureCarrier = createAsyncThunk<MeasuredCarrier, MeasureCarrierAr
 
 /**
  * Hide the secret, the message or the file, in the carrier, and keep the result as a PNG,
- * with the slot stride it was encoded with.
+ * with the slot stride it was encoded with. The run goes in the run log, whether or not it
+ * succeeds.
  */
 export const encodeSecret = createAsyncThunk<EncodedResultInfo, Algorithm, ThunkConfig>(
   ThunkType.ENCODE_SECRET,
-  async (algorithm, { getState, rejectWithValue }) => {
+  async (algorithm, { dispatch, getState, rejectWithValue }) => {
     try {
       const { carrier } = getState().encode;
       if (carrier === null) {
@@ -98,8 +102,24 @@ export const encodeSecret = createAsyncThunk<EncodedResultInfo, Algorithm, Thunk
         return rejectWithValue(Problem.NO_FILE);
       }
       const slotStride = selectSlotStride(getState());
-      const codec = await getCodec(algorithm, getState().channelMasks, slotStride);
-      const encoded = await hideSecret(codec, recallPixels(carrier.id), secret);
+      const { channelMasks } = getState();
+      const codec = await getCodec(algorithm, channelMasks, slotStride);
+      const pixels = recallPixels(carrier.id);
+      const run = await hideSecret(codec, pixels, secret);
+      const runLog = createRunLog({
+        operation: Operation.ENCODE,
+        algorithm,
+        run,
+        image: pixels,
+        channelMasks,
+        slotStride,
+        secretBytes: () => secretSize(secret),
+      });
+      dispatch(runLogged(runLog));
+      if (!run.succeeded) {
+        return rejectWithValue(run.problem);
+      }
+      const encoded = run.value;
       const png = await toPng(encoded);
       forgetImage(getState().encode.result?.id);
       const { id, previewUrl } = rememberImage(png, { file: png });
@@ -110,6 +130,7 @@ export const encodeSecret = createAsyncThunk<EncodedResultInfo, Algorithm, Thunk
         width: encoded.width,
         height: encoded.height,
         slotStride,
+        runId: runLog.id,
       };
     } catch (caught) {
       return rejectWithValue(describeProblem(caught));

@@ -19,6 +19,8 @@ export interface CarrierInfo extends ImageInfo {
 /** The image with the secret in it, and the slot stride it takes to decode it. */
 export interface EncodedResultInfo extends ImageInfo {
   readonly slotStride: number;
+  /** The id of the run that encoded it, in the run log. */
+  readonly runId: string;
 }
 
 export interface EncodeState {

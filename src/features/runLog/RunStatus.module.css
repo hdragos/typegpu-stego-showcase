@@ -1,0 +1,8 @@
+/* It keeps a line's room while empty, so the page doesn't jump when a run ends, and stays
+   shown, as screen readers may miss a status that's hidden until it changes. */
+.status {
+  min-height: 1lh;
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}

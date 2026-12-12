@@ -4,12 +4,16 @@ import type { RootState } from '../../app/store';
 import { ThunkType } from '../../constants/actions';
 import type { Algorithm } from '../../constants/algorithms';
 import type { ChannelMasks } from '../../constants/channelMasks';
+import { Operation } from '../../constants/operations';
 import { DOWNLOAD_TYPE, SecretKind } from '../../constants/secrets';
 import { getCodec, revealSecret } from '../../stego/codec';
 import { forgetImage, recallFile, rememberImage, type ImageInfo } from '../../stego/imageStore';
 import { readPixels } from '../../stego/images';
 import { describeProblem } from '../../stego/problems';
 import { forgetSecretFile, rememberSecretFile } from '../../stego/secretFiles';
+import { secretSize } from '../../stego/secrets';
+import { createRunLog, type RunLog } from '../runLog/runLog';
+import { runLogged } from '../runLog/runLogSlice';
 import type { DecodeOutcome } from './decodeSlice';
 
 interface ThunkConfig {
@@ -45,7 +49,7 @@ function forgetFoundFile(): void {
  */
 export const decodeImage = createAsyncThunk<Decoded, DecodeImageArgs, ThunkConfig>(
   ThunkType.DECODE_IMAGE,
-  async ({ algorithm, file, name }, { getState }) => {
+  async ({ algorithm, file, name }, { dispatch, getState }) => {
     forgetImage(getState().decode.image?.id);
     forgetFoundFile();
     let pixels: PixelBuffer;
@@ -57,7 +61,9 @@ export const decodeImage = createAsyncThunk<Decoded, DecodeImageArgs, ThunkConfi
     const { id, previewUrl } = rememberImage(file, { file });
     const image = { id, previewUrl, name, width: pixels.width, height: pixels.height };
     const { channelMasks, decode } = getState();
-    return { image, outcome: await findSecret(algorithm, channelMasks, decode.slotStride, pixels) };
+    const logRun = (runLog: RunLog) => dispatch(runLogged(runLog));
+    const outcome = await findSecret(algorithm, channelMasks, decode.slotStride, pixels, logRun);
+    return { image, outcome };
   },
 );
 
@@ -74,39 +80,60 @@ interface RedecodeImageArgs {
  */
 export const redecodeImage = createAsyncThunk<DecodeOutcome, RedecodeImageArgs, ThunkConfig>(
   ThunkType.REDECODE_IMAGE,
-  async ({ algorithm, image, slotStride }, { getState }) => {
+  async ({ algorithm, image, slotStride }, { dispatch, getState }) => {
     forgetFoundFile();
     try {
       const pixels = await readPixels(recallFile(image.id));
-      return await findSecret(algorithm, getState().channelMasks, slotStride, pixels);
+      const logRun = (runLog: RunLog) => dispatch(runLogged(runLog));
+      return await findSecret(algorithm, getState().channelMasks, slotStride, pixels, logRun);
     } catch (caught) {
       return notFound(caught);
     }
   },
 );
 
-/** The secret hidden in `pixels`, or why there's none. A file found is kept, to download. */
+/**
+ * The secret hidden in `pixels`, or why there's none. The run goes to `logRun`, whether or
+ * not it finds one. A file found is kept, to download.
+ */
 async function findSecret(
   algorithm: Algorithm,
   channelMasks: ChannelMasks,
   slotStride: number,
   pixels: PixelBuffer,
+  logRun: (runLog: RunLog) => void,
 ): Promise<DecodeOutcome> {
   try {
     const codec = await getCodec(algorithm, channelMasks, slotStride);
-    const secret = await revealSecret(codec, pixels);
+    const run = await revealSecret(codec, pixels);
+    const runLog = createRunLog({
+      operation: Operation.DECODE,
+      algorithm,
+      run,
+      image: pixels,
+      channelMasks,
+      slotStride,
+      secretBytes: secretSize,
+    });
+    logRun(runLog);
+    const runId = runLog.id;
+    if (!run.succeeded) {
+      return { found: false, problem: run.problem, runId };
+    }
+    const secret = run.value;
     if (secret.kind === SecretKind.TEXT) {
-      return { found: true, secret };
+      return { found: true, secret, runId };
     }
     const content = new Blob([secret.content], { type: DOWNLOAD_TYPE });
     const file = rememberSecretFile(content, secret.name);
     foundFileId = file.id;
-    return { found: true, secret: { kind: SecretKind.FILE, file } };
+    return { found: true, secret: { kind: SecretKind.FILE, file }, runId };
   } catch (caught) {
     return notFound(caught);
   }
 }
 
+/** The outcome for a problem outside a codec run, such as an image that can't be read. */
 function notFound(caught: unknown): DecodeOutcome {
-  return { found: false, problem: describeProblem(caught) };
+  return { found: false, problem: describeProblem(caught), runId: null };
 }

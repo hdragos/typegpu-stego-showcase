@@ -35,6 +35,7 @@ const result = {
   height: 4,
   previewUrl: 'blob:result',
   slotStride: 7,
+  runId: 'run',
 };
 const loadArgs = { algorithm: Algorithm.LSB, file: null };
 

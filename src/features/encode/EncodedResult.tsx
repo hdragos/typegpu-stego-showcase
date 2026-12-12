@@ -9,6 +9,7 @@ import type { Algorithm } from '../../constants/algorithms';
 import { Operation } from '../../constants/operations';
 import { pathFor } from '../../constants/routes';
 import { decodeEncodedResult } from '../decode/decodeSlice';
+import { RunStatus } from '../runLog/RunStatus';
 import type { EncodedResultInfo } from './encodeSlice';
 
 interface EncodedResultProps {
@@ -60,6 +61,7 @@ export function EncodedResult({ algorithm, result }: EncodedResultProps) {
                 afterLabel: 'Encoded',
               }
         }
+        status={<RunStatus runId={result.runId} />}
         caption={`It now holds your secret. To decode it, use slot stride ${result.slotStride} and the same channel masks. Keep it as a PNG, and share it as a file: apps that compress images, such as most chat apps, destroy the secret.`}
       />
     </Panel>
