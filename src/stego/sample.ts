@@ -1,15 +1,22 @@
-// The sample image, so the demo works without a photo of your own: a pixel-art mountain
-// lake at dusk, in colours close to the app's Teletext ones.
+// The sample images, so the demo works without an image of your own: pixel art at dusk,
+// in colours close to the app's Teletext ones. The lake is big enough for the GPU, and
+// the pear small enough that it runs on the CPU.
 
-import sampleUrl from '../assets/sample-lake.png';
+import lakeUrl from '../assets/sample-lake.png';
+import pearUrl from '../assets/sample-pear.png';
 import { PNG_TYPE } from '../constants/files';
-import { SAMPLE_FILE_NAME } from '../constants/sample';
+import { Sample, SAMPLE_FILE_NAME } from '../constants/sample';
 
-/** Fetch the sample as a file, so it goes through the same steps as an image you choose. */
-export async function loadSample(): Promise<File> {
-  const response = await fetch(sampleUrl);
+const SAMPLE_URL: Readonly<Record<Sample, string>> = {
+  [Sample.LAKE]: lakeUrl,
+  [Sample.PEAR]: pearUrl,
+};
+
+/** Fetch a sample as a file, so it goes through the same steps as an image you choose. */
+export async function loadSample(sample: Sample): Promise<File> {
+  const response = await fetch(SAMPLE_URL[sample]);
   if (!response.ok) {
     throw new Error(`${response.status} ${response.statusText}`);
   }
-  return new File([await response.blob()], SAMPLE_FILE_NAME, { type: PNG_TYPE });
+  return new File([await response.blob()], SAMPLE_FILE_NAME[sample], { type: PNG_TYPE });
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createAppStore } from '../../app/store';
 import { Algorithm } from '../../constants/algorithms';
+import { Sample } from '../../constants/sample';
 import { Bug } from '../../constants/messages';
 import { SecretKind } from '../../constants/secrets';
 import { Status } from '../../constants/status';
@@ -37,7 +38,7 @@ const result = {
   slotStride: 7,
   runId: 'run',
 };
-const loadArgs = { algorithm: Algorithm.LSB, file: null };
+const loadArgs = { algorithm: Algorithm.LSB, source: Sample.LAKE };
 
 describe('encodeReducer', () => {
   it('drops the encoded image when the message changes', () => {

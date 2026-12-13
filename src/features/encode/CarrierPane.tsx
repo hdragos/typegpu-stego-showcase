@@ -8,6 +8,7 @@ import { Panel } from '../../components/Panel';
 import type { Algorithm } from '../../constants/algorithms';
 import { ACCEPT_ANY_IMAGE } from '../../constants/files';
 import { FILLED_TRANSPARENCY_NOTE } from '../../constants/messages';
+import { SAMPLE_LABEL, SAMPLES, type Sample } from '../../constants/sample';
 import { Status } from '../../constants/status';
 import { formatBytes } from '../../stego/format';
 import { loadCarrier } from './encodeThunks';
@@ -18,7 +19,7 @@ export function CarrierPane({ algorithm }: { readonly algorithm: Algorithm }) {
   const carrier = useAppSelector((state) => state.encode.carrier);
   const busy = useAppSelector((state) => state.encode.status !== Status.IDLE);
 
-  const load = (file: File | null) => void dispatch(loadCarrier({ algorithm, file }));
+  const load = (source: File | Sample) => void dispatch(loadCarrier({ algorithm, source }));
   const choices = (
     <>
       <FileButton
@@ -29,9 +30,16 @@ export function CarrierPane({ algorithm }: { readonly algorithm: Algorithm }) {
       >
         {carrier === null ? 'Choose an image' : 'Change image'}
       </FileButton>
-      <Button variant={ButtonVariant.SECONDARY} disabled={busy} onClick={() => load(null)}>
-        Use the sample
-      </Button>
+      {SAMPLES.map((sample) => (
+        <Button
+          key={sample}
+          variant={ButtonVariant.SECONDARY}
+          disabled={busy}
+          onClick={() => load(sample)}
+        >
+          {SAMPLE_LABEL[sample]}
+        </Button>
+      ))}
     </>
   );
 
@@ -40,7 +48,7 @@ export function CarrierPane({ algorithm }: { readonly algorithm: Algorithm }) {
       {carrier === null ? (
         <EmptyState
           title="Choose an image to hide a message in"
-          description="A photo works best. It never leaves your device."
+          description="A photo works best. It never leaves your device. Or try a sample: the big one runs on the GPU, when your browser has one, and the small one on the CPU."
           actions={choices}
         />
       ) : (
