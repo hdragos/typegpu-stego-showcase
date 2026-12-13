@@ -5,6 +5,7 @@ import type { Operation } from '../../constants/operations';
 import {
   BACKEND_LABEL,
   RUN_HEADLINE,
+  RunField,
   RunPartTone,
   RunSettingLabel,
   SECRET_VERB,
@@ -74,8 +75,9 @@ export function createRunLog<T>({
   };
 }
 
-/** A part of a run's summary, and how it stands out. */
+/** A part of a run's summary: which field it shows, its text, and how it stands out. */
 export interface RunPart {
+  readonly field: RunField;
   readonly text: string;
   readonly tone: RunPartTone;
 }
@@ -89,20 +91,36 @@ export function describeRun(run: RunLog): RunPart[] {
   const headline = RUN_HEADLINE[run.operation];
   const parts: RunPart[] = [
     outcome.succeeded
-      ? { text: headline.succeeded, tone: RunPartTone.SUCCEEDED }
-      : { text: headline.failed, tone: RunPartTone.FAILED },
-    { text: ALGORITHM_INFO[run.algorithm].name, tone: RunPartTone.DETAIL },
-    { text: BACKEND_LABEL[run.backend], tone: RunPartTone.KEY },
-    { text: formatDuration(run.durationMs), tone: RunPartTone.KEY },
-    { text: formatImageSize(run.imageWidth, run.imageHeight), tone: RunPartTone.DETAIL },
+      ? { field: RunField.OUTCOME, text: headline.succeeded, tone: RunPartTone.SUCCEEDED }
+      : { field: RunField.OUTCOME, text: headline.failed, tone: RunPartTone.FAILED },
+    {
+      field: RunField.ALGORITHM,
+      text: ALGORITHM_INFO[run.algorithm].name,
+      tone: RunPartTone.DETAIL,
+    },
+    { field: RunField.BACKEND, text: BACKEND_LABEL[run.backend], tone: RunPartTone.KEY },
+    { field: RunField.DURATION, text: formatDuration(run.durationMs), tone: RunPartTone.KEY },
+    {
+      field: RunField.IMAGE_SIZE,
+      text: formatImageSize(run.imageWidth, run.imageHeight),
+      tone: RunPartTone.DETAIL,
+    },
   ];
   if (outcome.succeeded) {
-    const secret = `${SECRET_VERB[run.operation]} ${formatBytes(outcome.secretBytes)}`;
-    parts.push({ text: secret, tone: RunPartTone.DETAIL });
+    parts.push({
+      field: RunField.SECRET_SIZE,
+      text: `${SECRET_VERB[run.operation]} ${formatBytes(outcome.secretBytes)}`,
+      tone: RunPartTone.DETAIL,
+    });
   }
   parts.push(
-    { text: `${RunSettingLabel.SLOT_STRIDE} ${run.slotStride}`, tone: RunPartTone.DETAIL },
     {
+      field: RunField.SLOT_STRIDE,
+      text: `${RunSettingLabel.SLOT_STRIDE} ${run.slotStride}`,
+      tone: RunPartTone.DETAIL,
+    },
+    {
+      field: RunField.CHANNEL_MASKS,
       text: `${RunSettingLabel.CHANNEL_MASKS} ${formatMasks(run.channelMasks)}`,
       tone: RunPartTone.DETAIL,
     },

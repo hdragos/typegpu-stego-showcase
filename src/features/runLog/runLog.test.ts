@@ -5,6 +5,7 @@ import { DEFAULT_CHANNEL_MASKS } from '../../constants/channelMasks';
 import { RGBA_CHANNELS } from '../../constants/images';
 import { Problem } from '../../constants/messages';
 import { Operation } from '../../constants/operations';
+import { RunField } from '../../constants/runLog';
 import type { CodecRun } from '../../stego/codec';
 import { createRunLog, describeRun } from './runLog';
 
@@ -74,5 +75,10 @@ describe('describeRun', () => {
       'slot stride 7',
       'channel masks 1, 1, 1',
     ]);
+  });
+
+  it('names the field each part shows, in the order of RunField', () => {
+    const run = createRunLog({ operation: Operation.ENCODE, run: succeeded, ...settings });
+    expect(describeRun(run).map((part) => part.field)).toEqual(Object.values(RunField));
   });
 });

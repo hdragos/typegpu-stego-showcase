@@ -1,0 +1,9 @@
+/* The number of runs, in a small band, as Teletext marks a figure. */
+.count {
+  min-width: 1.5em;
+  padding: 0 4px;
+  background: var(--text);
+  color: var(--background);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

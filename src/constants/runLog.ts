@@ -9,6 +9,27 @@ export const RUN_LOG_SLICE = 'runLog';
 /** The most runs the log keeps. Past it, the oldest are dropped. */
 export const MAX_RUN_LOGS = 100;
 
+/** The parts of a run's summary, in order. A view can leave some out, to show them apart. */
+export const RunField = {
+  OUTCOME: 'outcome',
+  ALGORITHM: 'algorithm',
+  BACKEND: 'backend',
+  DURATION: 'duration',
+  IMAGE_SIZE: 'imageSize',
+  SECRET_SIZE: 'secretSize',
+  SLOT_STRIDE: 'slotStride',
+  CHANNEL_MASKS: 'channelMasks',
+} as const;
+export type RunField = (typeof RunField)[keyof typeof RunField];
+
+/** How the run log shows when a run started, as in "18:42:07": 24-hour, to the second. */
+export const RUN_TIME_FORMAT: Intl.DateTimeFormatOptions = {
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+};
+
 /** How a run's summary starts, for each operation: when it succeeded, and when it failed. */
 export const RUN_HEADLINE: Readonly<
   Record<Operation, { readonly succeeded: string; readonly failed: string }>

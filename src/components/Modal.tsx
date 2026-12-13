@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
+import { useModalDialog } from './useModalDialog';
 import styles from './Modal.module.css';
 
 interface ModalProps {
@@ -18,23 +19,9 @@ interface ModalProps {
  * closes it. Keyboard focus moves into it when it opens, and back when it closes.
  */
 export function Modal({ title, description, open, onClose, actions, children }: ModalProps) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useModalDialog(open);
   const titleId = useId();
   const descriptionId = useId();
-
-  // Only showModal() makes a dialog modal: the `open` attribute would show it without
-  // blocking the page.
-  useEffect(() => {
-    const element = dialog.current;
-    if (element === null) {
-      return;
-    }
-    if (open && !element.open) {
-      element.showModal();
-    } else if (!open && element.open) {
-      element.close();
-    }
-  }, [open]);
 
   return (
     <dialog

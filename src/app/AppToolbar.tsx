@@ -6,11 +6,12 @@ import { Toolbar } from '../components/Toolbar';
 import { ALGORITHM_INFO, ALGORITHMS } from '../constants/algorithms';
 import { OPERATION_LABEL, OPERATIONS, type Operation } from '../constants/operations';
 import { ALGORITHM_PARAM, HOME_PATH, OPERATION_ROUTE, pathFor } from '../constants/routes';
+import { RunLogButton } from '../features/runLog/RunLogButton';
 import styles from './AppToolbar.module.css';
 
 /**
  * The toolbar on every page: the app's logo and name, a menu per operation to pick an
- * algorithm, and a clock.
+ * algorithm, the run log, and a clock.
  */
 export function AppToolbar() {
   return (
@@ -22,7 +23,12 @@ export function AppToolbar() {
           Stegodon
         </Link>
       }
-      end={<Clock />}
+      end={
+        <>
+          <RunLogButton />
+          <Clock />
+        </>
+      }
     >
       {OPERATIONS.map((operation) => (
         <OperationMenu key={operation} operation={operation} />

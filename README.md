@@ -29,7 +29,8 @@ run went: the algorithm, whether the GPU or the CPU ran it and how long it took,
 image's size, the secret's size, and the settings. The library picks the backend by
 itself. With a GPU, it runs images of 65,536 pixels (256 × 256) or more there, up to what the
 GPU can hold, and smaller images on the CPU, where they're faster. Without one,
-everything runs on the CPU. Every run goes in a run log, which keeps the latest 100.
+everything runs on the CPU. The toolbar's Run log button opens a drawer with every run
+since the page loaded, up to the latest 100, each with its time and its backend.
 
 To compare an encoded image with the original, switch on its onion skin, as in
 GitHub's image diffs. It lays the encoded image over the original, with a slider to
