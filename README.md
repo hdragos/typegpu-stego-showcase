@@ -86,8 +86,9 @@ they and link previews read is in the HTML itself:
 - `src/components/`: generic UI, such as buttons, dropdown menus, panes and the image
   viewer. It knows nothing about steganography.
 - `src/stego/`: the app's logic that isn't UI: the codec, reading and saving images,
-  and loading the sample image.
-- `src/assets/`: the logo, the sample image, and the Bedstead font.
+  and loading the sample images.
+- `src/assets/`: the logo, the two sample images, and the Bedstead font. The big
+  sample, a lake, runs on the GPU, and the small one, a pear, on the CPU.
 - `src/constants/`: the app's constants, one file per kind.
 - `src/styles/global.css`: the colours, sizes and fonts every component shares, and the
   About page uses. The

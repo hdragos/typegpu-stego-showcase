@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createPixelBuffer } from 'typegpu-stego';
 import { createAppStore, type AppStore } from '../../app/store';
 import { Algorithm } from '../../constants/algorithms';
+import { Sample } from '../../constants/sample';
 import { RGBA_CHANNELS } from '../../constants/images';
 import { SecretKind } from '../../constants/secrets';
 import { DEFAULT_SLOT_STRIDE } from '../../constants/slotStride';
@@ -36,7 +37,7 @@ function storeWithCarrier(): AppStore {
     filledTransparency: false,
   };
   store.dispatch(
-    loadCarrier.fulfilled(carrier, 'request', { algorithm: Algorithm.LSB, file: null }),
+    loadCarrier.fulfilled(carrier, 'request', { algorithm: Algorithm.LSB, source: Sample.BIG }),
   );
   return store;
 }

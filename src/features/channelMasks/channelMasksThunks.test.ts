@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { createPixelBuffer, LsbCodec, type PixelBuffer } from 'typegpu-stego';
 import { createAppStore, type AppStore } from '../../app/store';
 import { Algorithm } from '../../constants/algorithms';
+import { Sample } from '../../constants/sample';
 import { DEFAULT_CHANNEL_MASKS } from '../../constants/channelMasks';
 import { RGBA_CHANNELS } from '../../constants/images';
 import { mapChannels, toLibraryMasks } from '../../stego/channelMasks';
@@ -27,7 +28,7 @@ function storeWithCarrier(): { store: AppStore; pixels: PixelBuffer } {
     filledTransparency: false,
   };
   store.dispatch(
-    loadCarrier.fulfilled(carrier, 'request', { algorithm: Algorithm.LSB, file: null }),
+    loadCarrier.fulfilled(carrier, 'request', { algorithm: Algorithm.LSB, source: Sample.BIG }),
   );
   return { store, pixels };
 }

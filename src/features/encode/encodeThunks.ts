@@ -4,6 +4,7 @@ import { ThunkType } from '../../constants/actions';
 import type { Algorithm } from '../../constants/algorithms';
 import { Problem } from '../../constants/messages';
 import { Operation } from '../../constants/operations';
+import type { Sample } from '../../constants/sample';
 import { SecretKind } from '../../constants/secrets';
 import { getCodec, hideSecret } from '../../stego/codec';
 import { encodedFileName } from '../../stego/format';
@@ -26,16 +27,16 @@ interface ThunkConfig {
 
 interface LoadCarrierArgs {
   readonly algorithm: Algorithm;
-  /** The image to encode into. Null uses the sample instead. */
-  readonly file: File | null;
+  /** The image to encode into: a file you chose, or one of the samples. */
+  readonly source: File | Sample;
 }
 
 /** Read an image to encode a secret into, and work out how much it can hold. */
 export const loadCarrier = createAsyncThunk<CarrierInfo, LoadCarrierArgs, ThunkConfig>(
   ThunkType.LOAD_CARRIER,
-  async ({ algorithm, file }, { getState, rejectWithValue }) => {
+  async ({ algorithm, source }, { getState, rejectWithValue }) => {
     try {
-      const image = file ?? (await loadSample());
+      const image = source instanceof File ? source : await loadSample(source);
       const { pixels, filledTransparency } = await readCarrier(image);
       const codec = await getCodec(algorithm, getState().channelMasks);
       const capacity = codec.capacity(pixels);
