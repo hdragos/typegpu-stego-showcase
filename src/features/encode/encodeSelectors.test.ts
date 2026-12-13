@@ -37,7 +37,7 @@ function storeWithCarrier(): AppStore {
     filledTransparency: false,
   };
   store.dispatch(
-    loadCarrier.fulfilled(carrier, 'request', { algorithm: Algorithm.LSB, source: Sample.LAKE }),
+    loadCarrier.fulfilled(carrier, 'request', { algorithm: Algorithm.LSB, source: Sample.BIG }),
   );
   return store;
 }

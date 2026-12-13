@@ -38,7 +38,7 @@ const result = {
   slotStride: 7,
   runId: 'run',
 };
-const loadArgs = { algorithm: Algorithm.LSB, source: Sample.LAKE };
+const loadArgs = { algorithm: Algorithm.LSB, source: Sample.BIG };
 
 describe('encodeReducer', () => {
   it('drops the encoded image when the message changes', () => {
