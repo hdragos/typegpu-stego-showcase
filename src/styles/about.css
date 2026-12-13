@@ -1,0 +1,149 @@
+/* The About page: a plain HTML page, without JavaScript, styled like the app. */
+
+@import '@fontsource/ibm-plex-mono/400.css';
+@import './global.css';
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--yellow);
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+/* Twice the logo's 16 pixels, so each of its squares stays sharp. */
+.logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* White on black, swapped, as the app's secondary buttons are. */
+.open {
+  padding: 8px 14px;
+  background: var(--text);
+  color: var(--background);
+  font-family: var(--heading-font);
+  text-decoration: none;
+}
+
+.open:hover {
+  background: var(--muted);
+}
+
+.page {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* A blue band, led by a strip of red, yellow and green blocks, as the app's page titles. */
+h1 {
+  margin: 0 0 20px;
+  padding: 6px 16px 2px 40px;
+  background: linear-gradient(
+    to right,
+    var(--red) 0 8px,
+    var(--yellow) 8px 16px,
+    var(--green) 16px 24px,
+    var(--blue) 24px
+  );
+  font-family: var(--heading-font);
+  font-size: 2.2rem;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+/* Coloured bands, as Teletext labels its sections, and the app its panels. */
+h2 {
+  display: inline-block;
+  margin: 28px 0 4px;
+  padding: 2px 10px 0;
+  background: var(--band-color, var(--cyan));
+  color: var(--background);
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+  font-weight: normal;
+}
+
+section:nth-of-type(2) {
+  --band-color: var(--green);
+}
+
+section:nth-of-type(3) {
+  --band-color: var(--yellow);
+}
+
+section:nth-of-type(4) {
+  --band-color: var(--red);
+}
+
+section:nth-of-type(5) {
+  --band-color: var(--magenta);
+}
+
+/* The font has one weight, so bold text stands out by colour instead. */
+strong {
+  color: var(--yellow);
+  font-weight: normal;
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+/* As the app's footer: coloured blocks, like the Fastext buttons along the bottom of a
+   Teletext page. */
+.footer {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.footer a {
+  padding: 1px 8px 0;
+  color: var(--background);
+  font-family: var(--heading-font);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer a:nth-of-type(1) {
+  background: var(--red);
+}
+
+.footer a:nth-of-type(2) {
+  background: var(--green);
+}
+
+.footer a:nth-of-type(3) {
+  background: var(--yellow);
+}
+
+.footer a:nth-of-type(4) {
+  background: var(--cyan);
+}

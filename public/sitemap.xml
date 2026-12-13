@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The site's pages, for search engines. Submit it in Google Search Console: a robots.txt
+     can't point to it, as one counts only at the root of hdragos.github.io. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://hdragos.github.io/typegpu-stego-showcase/</loc>
+  </url>
+  <url>
+    <loc>https://hdragos.github.io/typegpu-stego-showcase/about.html</loc>
+  </url>
+</urlset>

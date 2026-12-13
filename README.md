@@ -59,6 +59,23 @@ workflow. It builds the library from a release tag, `LIBRARY_TAG` in
 `.github/workflows/deploy.yml`, rather than its latest code. Pull requests run the same
 checks and build, without deploying.
 
+## Search engines and link previews
+
+Search engines ignore everything after a `#`, so to them the app is one page. What
+they and link previews read is in the HTML itself:
+
+- `index.html` has the title, the description, and the Open Graph tags that shared
+  links show, with `public/og-image.png` as their picture. Its `#root` also says what
+  the app is, until the app replaces it.
+- `about.html`, the About page, is plain HTML, without JavaScript, so it's a page of its
+  own to search engines. Vite builds it next to the app, and the app's footer links to
+  it. Its styles are in `src/styles/about.css`.
+- `public/sitemap.xml` lists both pages. Submit it in Google Search Console. A
+  `robots.txt` can't point to it, as one counts only at the root of
+  `hdragos.github.io`.
+
+`scripts/og-image.html` draws `public/og-image.png`. It says how to draw it again.
+
 ## Project layout
 
 - `src/app/`: the Redux store, the router, and the layout every page shares, with its
@@ -72,7 +89,8 @@ checks and build, without deploying.
   and loading the sample image.
 - `src/assets/`: the logo, the sample image, and the Bedstead font.
 - `src/constants/`: the app's constants, one file per kind.
-- `src/styles/global.css`: the colours, sizes and fonts every component shares. The
+- `src/styles/global.css`: the colours, sizes and fonts every component shares, and the
+  About page uses. The
   look is Teletext's, dark only for now. Headings and labels use
   [Bedstead](https://bjh21.me.uk/bedstead/), which is in the public domain and lives in
   `src/assets/fonts/`. Everything else uses IBM Plex Mono.
