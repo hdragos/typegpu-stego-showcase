@@ -3,15 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stegodon: hide a message in an image, in your browser</title>
     <meta
       name="description"
-      content="Hide a secret message in an image, and reveal it again. Everything runs in your browser."
+      content="Hide a secret message or file in an image, and reveal it again, with LSB steganography. It runs in your browser, on the GPU through WebGPU, and never uploads your images."
     />
+    <link rel="canonical" href="https://hdragos.github.io/typegpu-stego-showcase/" />
     <link rel="icon" type="image/svg+xml" href="/src/assets/stegodon.svg" />
-    <title>Stegodon</title>
+    <meta name="theme-color" content="#101318" />
+
+    <!-- How the link looks when it's shared. Link previews don't run JavaScript, so this
+         has to be in the HTML. Their image needs a full URL. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stegodon" />
+    <meta property="og:title" content="Stegodon: hide a message in an image, in your browser" />
+    <meta
+      property="og:description"
+      content="Hide a secret message or file in an image, and reveal it again. It runs on the GPU through WebGPU, and never uploads your images."
+    />
+    <meta property="og:url" content="https://hdragos.github.io/typegpu-stego-showcase/" />
+    <meta
+      property="og:image"
+      content="https://hdragos.github.io/typegpu-stego-showcase/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Stegodon's logo and name, the line Hide a secret message in an image, and a pixel-art lake at sunset."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- The colours of --background and --text in src/styles/global.css, so the page is
+         dark before the app's styles load, as the text below shows meanwhile. -->
+    <style>
+      html {
+        background: #101318;
+        color: #ebe7dd;
+        color-scheme: dark;
+        font-family: ui-monospace, monospace;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The app replaces this once it starts. Until then, and for search engines that
+         don't run JavaScript, it says what the page is. -->
+    <div id="root">
+      <h1>Stegodon</h1>
+      <p>
+        Hide a secret message or file in an image, and reveal it again, in your browser. Stegodon
+        uses least significant bit (LSB) steganography, on the GPU through WebGPU when your browser
+        has one. Your images never leave your device.
+      </p>
+      <p><a href="about.html">About Stegodon</a></p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

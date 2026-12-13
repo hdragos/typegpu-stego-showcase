@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Stegodon: image steganography in your browser</title>
+    <meta
+      name="description"
+      content="How Stegodon hides a message in an image: least significant bit (LSB) steganography, with channel masks and slot strides, run on the GPU through WebGPU or on the CPU, all in your browser."
+    />
+    <link rel="canonical" href="https://hdragos.github.io/typegpu-stego-showcase/about.html" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/stegodon.svg" />
+    <meta name="theme-color" content="#101318" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stegodon" />
+    <meta property="og:title" content="About Stegodon: image steganography in your browser" />
+    <meta
+      property="og:description"
+      content="How Stegodon hides a message in an image, and why big images run on the GPU and small ones on the CPU."
+    />
+    <meta property="og:url" content="https://hdragos.github.io/typegpu-stego-showcase/about.html" />
+    <meta
+      property="og:image"
+      content="https://hdragos.github.io/typegpu-stego-showcase/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Stegodon's logo and name, the line Hide a secret message in an image, and a pixel-art lake at sunset."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="stylesheet" href="/src/styles/about.css" />
+  </head>
+  <body>
+    <!-- A plain page, without JavaScript, so every search engine can read it. -->
+    <header class="toolbar">
+      <a class="brand" href="./">
+        <img class="logo" src="/src/assets/stegodon.svg" alt="" width="32" height="32" />
+        Stegodon
+      </a>
+      <a class="open" href="./">Open Stegodon</a>
+    </header>
+
+    <main class="page">
+      <h1>About Stegodon</h1>
+      <p class="lead">
+        Stegodon hides a secret message or file in an image, and reveals it again. It runs in your
+        browser, and your images never leave your device. It's the showcase for
+        <a href="https://github.com/hdragos/typegpu-stego">typegpu-stego</a>, a TypeScript
+        steganography library that runs on the GPU through
+        <a href="https://typegpu.com">TypeGPU</a>.
+      </p>
+
+      <section>
+        <h2>What it does</h2>
+        <p>
+          On the Encode page, choose an image, or use the sample, and type a message or choose a
+          file. Stegodon hides it in the image's pixels, and gives you a PNG that looks the same. A
+          file keeps its name, and a checksum confirms that it comes back intact.
+        </p>
+        <p>
+          On the Decode page, choose that PNG, and Stegodon shows the message, or offers the file to
+          download.
+        </p>
+      </section>
+
+      <section>
+        <h2>How it hides a message</h2>
+        <p>
+          Stegodon uses least significant bit (LSB) steganography. Each pixel has a red, a green and
+          a blue value, from 0 to 255. Changing the lowest bit of a value changes it by 1 at most,
+          which nobody can see. Those bits hold the message.
+        </p>
+        <ul>
+          <li>
+            <strong>Channel masks</strong> choose which bits of red, green and blue hold the
+            message. The default, 1, 1, 1, is the lowest bit of each. More bits hold more, and show
+            more.
+          </li>
+          <li>
+            <strong>The slot stride</strong> is the distance between the bits that hold the message.
+            By default, Stegodon picks the largest at which the secret fits, so a short message
+            spreads over the whole image instead of filling its top rows.
+          </li>
+        </ul>
+        <p>
+          An image decodes only with the channel masks and the slot stride it was encoded with. The
+          message also survives only as long as every pixel does: save the image as a JPEG, or send
+          it through a chat app that compresses images, and the message is gone. So Stegodon always
+          saves a PNG, which is lossless, and reads images with colour conversion off. It also fills
+          transparent areas with white, because a browser can round the colours of partly
+          transparent pixels when it saves them.
+        </p>
+      </section>
+
+      <section>
+        <h2>The GPU or the CPU</h2>
+        <p>
+          The library picks where each encode and decode runs. When your browser supports WebGPU,
+          images of 65,536 pixels (256 × 256) or more run on the GPU, up to what the GPU can hold.
+          Smaller images run on the CPU: for them, sending the pixels to the GPU and reading them
+          back costs more than the GPU saves. Without WebGPU, everything runs on the CPU.
+        </p>
+        <p>
+          Either way, the result is the same, byte for byte. A status line under each image says
+          which one ran and how long it took, and the toolbar's Run log lists every run since the
+          page loaded.
+        </p>
+      </section>
+
+      <section>
+        <h2>What it doesn't do</h2>
+        <p>
+          Stegodon hides that a message exists, but doesn't encrypt it. Anyone who has the image,
+          and knows or guesses the channel masks and the slot stride, can read it. Statistical tests
+          can also often tell that an image holds LSB data. If a message must stay secret, encrypt
+          it before you hide it.
+        </p>
+      </section>
+
+      <section>
+        <h2>How it's made</h2>
+        <p>
+          Stegodon is built with React, on
+          <a href="https://github.com/hdragos/typegpu-stego">typegpu-stego</a> and
+          <a href="https://typegpu.com">TypeGPU</a>. Its look is Teletext's, with the
+          <a href="https://bjh21.me.uk/bedstead/">Bedstead</a> font, which is in the public domain.
+          The source code is on
+          <a href="https://github.com/hdragos/typegpu-stego-showcase">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Your images never leave your device: nothing is uploaded. Made with
+      <a href="https://github.com/hdragos/typegpu-stego">typegpu-stego</a> and
+      <a href="https://typegpu.com">TypeGPU</a>.
+      <a href="https://github.com/hdragos/typegpu-stego-showcase">Source code</a>.
+      <a href="./">Open Stegodon</a>.
+    </footer>
+  </body>
+</html>

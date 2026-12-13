@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- The picture a link to Stegodon shows when it's shared: public/og-image.png, at 1200 × 630
+     pixels. To draw it again after a change, run this from the project's root, with
+     Chrome's path for your system:
+
+       "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+         --window-size=1200,630 --hide-scrollbars --force-device-scale-factor=1 \
+         --virtual-time-budget=3000 --screenshot=public/og-image.png \
+         "file://$PWD/scripts/og-image.html"
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stegodon's link preview</title>
+    <style>
+      @font-face {
+        font-family: Bedstead;
+        src: url('../src/assets/fonts/bedstead.otf');
+      }
+
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2');
+      }
+
+      /* The app's colours, from src/styles/global.css. */
+      :root {
+        --red: #ef5b5b;
+        --green: #5fd38d;
+        --yellow: #f2d45c;
+        --blue: #3554d1;
+        --cyan: #5cd0de;
+        --background: #101318;
+        --text: #ebe7dd;
+        --muted: #a9a597;
+      }
+
+      html,
+      body {
+        margin: 0;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--background);
+        color: var(--text);
+        font-family: 'IBM Plex Mono', monospace;
+      }
+
+      /* A strip of red, yellow, green and blue blocks, as the app's page titles start. */
+      .strip {
+        height: 14px;
+        background: linear-gradient(
+          to right,
+          var(--red) 0 40px,
+          var(--yellow) 40px 80px,
+          var(--green) 80px 120px,
+          var(--blue) 120px
+        );
+      }
+
+      .card {
+        box-sizing: border-box;
+        display: grid;
+        grid-template-columns: 1fr 480px;
+        align-items: center;
+        gap: 48px;
+        height: 616px;
+        padding: 40px 64px 48px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        color: var(--yellow);
+        font-family: Bedstead, monospace;
+        font-size: 80px;
+        line-height: 1;
+      }
+
+      /* Seven times the logo's 16 pixels, so each of its squares stays sharp. */
+      .logo {
+        width: 112px;
+        height: 112px;
+        image-rendering: pixelated;
+      }
+
+      .tagline {
+        margin: 36px 0 0;
+        font-size: 34px;
+        line-height: 1.4;
+      }
+
+      .bands {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 36px;
+      }
+
+      .band {
+        padding: 6px 14px 2px;
+        color: var(--background);
+        font-family: Bedstead, monospace;
+        font-size: 26px;
+      }
+
+      .address {
+        margin-top: 36px;
+        color: var(--muted);
+        font-size: 22px;
+      }
+
+      .title {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 4px 12px 0;
+        background: var(--cyan);
+        color: var(--background);
+        font-family: Bedstead, monospace;
+        font-size: 24px;
+      }
+
+      .image {
+        display: block;
+        width: 480px;
+        image-rendering: pixelated;
+      }
+
+      .status {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="strip"></div>
+    <div class="card">
+      <div>
+        <div class="brand">
+          <img class="logo" src="../src/assets/stegodon.svg" alt="" />
+          Stegodon
+        </div>
+        <p class="tagline">
+          Hide a secret message in an image, and reveal it again, in your browser.
+        </p>
+        <div class="bands">
+          <span class="band" style="background: var(--cyan)">WebGPU</span>
+          <span class="band" style="background: var(--green)">LSB steganography</span>
+          <span class="band" style="background: var(--yellow)">Nothing uploaded</span>
+        </div>
+        <div class="address">hdragos.github.io/typegpu-stego-showcase</div>
+      </div>
+      <div>
+        <div class="title">Encoded image</div>
+        <img class="image" src="../src/assets/sample-lake.png" alt="" />
+        <div class="status">
+          <span style="color: var(--green)">✓ Encoded</span> · LSB ·
+          <span style="color: var(--text)">GPU</span> ·
+          <span style="color: var(--text)">19 ms</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
