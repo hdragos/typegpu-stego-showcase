@@ -7,7 +7,7 @@ import { RGBA_CHANNELS } from '../../constants/images';
 import { Operation } from '../../constants/operations';
 import { MAX_RUN_LOGS } from '../../constants/runLog';
 import { createRunLog, type RunLog } from './runLog';
-import { runLogged, selectRun } from './runLogSlice';
+import { runLogged, selectRun, selectRuns } from './runLogSlice';
 
 const image = createPixelBuffer(new Uint8ClampedArray(RGBA_CHANNELS), 1, 1, RGBA_CHANNELS);
 
@@ -29,7 +29,7 @@ describe('the run log', () => {
     const [first, second] = [makeRun(), makeRun()];
     store.dispatch(runLogged(first));
     store.dispatch(runLogged(second));
-    expect(store.getState().runLog.runs).toEqual([second, first]);
+    expect(selectRuns(store.getState())).toEqual([second, first]);
   });
 
   it(`keeps the latest ${MAX_RUN_LOGS} runs only`, () => {

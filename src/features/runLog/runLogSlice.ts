@@ -24,6 +24,11 @@ const runLogSlice = createSlice({
 export const { runLogged } = runLogSlice.actions;
 export const runLogReducer = runLogSlice.reducer;
 
+/** Every run the log keeps, the latest first. */
+export function selectRuns(state: RootState): readonly RunLog[] {
+  return state.runLog.runs;
+}
+
 /** The run with this id, or null if there's no id, or the log no longer keeps that run. */
 export function selectRun(state: RootState, runId: string | null): RunLog | null {
   return state.runLog.runs.find((run) => run.id === runId) ?? null;

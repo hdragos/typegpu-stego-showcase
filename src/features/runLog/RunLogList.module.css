@@ -1,0 +1,42 @@
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The time and the backend line up in columns, so the backends are easy to scan. */
+.run {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.time {
+  color: var(--muted);
+}
+
+/* A band, as Teletext labels a section: cyan for the GPU, off-white for the CPU. */
+.backend {
+  padding: 0 6px;
+  color: var(--background);
+  font-family: var(--heading-font);
+}
+
+.gpu {
+  background: var(--cyan);
+}
+
+.cpu {
+  background: var(--text);
+}
